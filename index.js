@@ -6,6 +6,7 @@ const path = require('node:path');
 const { XMLParser } = require('fast-xml-parser');
 const { configureHttp, clampInt, safeHttpUrl } = require('./http.cjs');
 const { createXtreamClient, loadXtreamSources, normalizeXtreamSource } = require('./xtream.cjs');
+const guirepo = require('./guirepo.cjs');
 
 const CONFIG_DIR = path.join(__dirname, 'config');
 const APP_CONFIG_FILE = path.join(CONFIG_DIR, 'app-config.json');
@@ -61,11 +62,9 @@ function parseEpgXml(xml, sourceId) {
   return { channels, programmes };
 }
 function mapStaticChannel(channel) {
-  let errorTxtUrl = '';
-  try { errorTxtUrl = safeHttpUrl(channel.errorTxt || channel.errorTxtUrl, 'URL error.txt').toString(); } catch { /* O fallback JSON continua disponível. */ }
   let sourceUrl = '';
-  try { sourceUrl = safeHttpUrl(errorTxtUrl || channel.url, 'URL do canal').toString(); } catch { /* catálogo ainda pode exibir o canal */ }
-  return { id: String(channel.id || ''), name: String(channel.name || '').slice(0, 200), image: String(channel.image || '').slice(0, 2000), preview: String(channel.preview || '').slice(0, 2000), categories: Array.isArray(channel.categories) ? channel.categories : [], categoryNames: Array.isArray(channel.categoryNames) ? channel.categoryNames.map(String) : [], source: 'embedtv', errorTxtUrl, sourceUrl, playbackMode: 'direct' };
+  try { sourceUrl = safeHttpUrl(channel.url, 'URL do canal').toString(); } catch { /* catálogo ainda pode exibir o canal */ }
+  return { id: String(channel.id || ''), name: String(channel.name || '').slice(0, 200), image: String(channel.image || '').slice(0, 2000), preview: String(channel.preview || '').slice(0, 2000), categories: Array.isArray(channel.categories) ? channel.categories : [], categoryNames: Array.isArray(channel.categoryNames) ? channel.categoryNames.map(String) : [], source: 'embedtv', sourceUrl, playbackMode: 'external-page' };
 }
 function arrayPayload(payload, keys = ['channels', 'events', 'sports', 'results', 'items']) {
   if (Array.isArray(payload)) return payload;
@@ -74,75 +73,25 @@ function arrayPayload(payload, keys = ['channels', 'events', 'sports', 'results'
   if (payload?.data && typeof payload.data === 'object') return arrayPayload(payload.data, keys);
   return [];
 }
-function isHlsUrl(value) {
-  try {
-    const url = safeHttpUrl(value, 'URL HLS');
-    return !url.username && !url.password && /\.m3u8$/i.test(url.pathname);
-  } catch { return false; }
-}
-function extractHlsFromErrorTxt(body, baseUrl, contentType = '') {
-  const text = String(body || '').trim();
-  if (!text || /(?:text\/html|application\/xhtml)/i.test(contentType) || /<(?:!doctype\s+html|html\b|iframe\b|script\b)/i.test(text)) return '';
-  const asHls = (value) => {
-    try {
-      const url = new URL(String(value || '').trim(), baseUrl);
-      return isHlsUrl(url.toString()) ? url.toString() : '';
-    } catch { return ''; }
-  };
-  if (text.startsWith('#EXTM3U')) {
-    const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-    for (const line of lines) {
-      if (line.startsWith('#')) continue;
-      const candidate = asHls(line);
-      if (candidate) return candidate;
-    }
-    if (/(?:application\/vnd\.apple\.mpegurl|application\/x-mpegurl|audio\/mpegurl)/i.test(contentType) && /#EXT(?:INF|X-TARGETDURATION)/i.test(text)) {
-      try { return safeHttpUrl(baseUrl, 'URL da playlist HLS').toString(); } catch { return ''; }
-    }
-    return '';
-  }
-  const findHls = (value) => {
-    if (typeof value === 'string') return asHls(value);
-    if (Array.isArray(value)) {
-      for (const item of value) { const found = findHls(item); if (found) return found; }
-    } else if (value && typeof value === 'object') {
-      for (const [key, item] of Object.entries(value)) {
-        if (/^(?:url|src|stream|link|playlist|sourceurl)$/i.test(key)) { const found = findHls(item); if (found) return found; }
-      }
-      for (const item of Object.values(value)) { const found = findHls(item); if (found) return found; }
-    }
-    return '';
-  };
-  try { const found = findHls(JSON.parse(text)); if (found) return found; } catch { /* Conteúdo pode ser texto simples. */ }
-  for (const candidate of text.match(/https?:\/\/[^\s"'<>]+/gi) || []) {
-    const found = asHls(candidate.replace(/[),.;\]]+$/, ''));
-    if (found) return found;
-  }
-  if (!/\s/.test(text)) return asHls(text);
-  return '';
-}
-function mapEmbedChannels(payload, fallbackById = new Map()) {
+function mapEmbedChannels(payload) {
   const categoryNames = new Map((Array.isArray(payload?.categories) ? payload.categories : []).map((item) => [String(item.id), String(item.name || item.title || '')]));
   return arrayPayload(payload).map((channel) => {
     const categories = (Array.isArray(channel.categories) ? channel.categories : []).map((category) => {
       if (category && typeof category === 'object') return String(category.name || category.title || category.id || '');
       return categoryNames.get(String(category)) || String(category || '');
     }).filter(Boolean);
-    const id = String(channel.id || '');
-    const fallback = fallbackById.get(id);
     const mapped = mapStaticChannel({
-      id,
-      name: channel.name || channel.title || fallback?.name,
-      image: channel.image || channel.logo || fallback?.image,
-      preview: channel.preview || fallback?.preview,
-      categories: categories.length ? categories : (fallback?.categories || []),
-      categoryNames: categories.length ? categories : (fallback?.categoryNames || []),
-      errorTxt: fallback?.errorTxtUrl || '',
-      url: fallback?.sourceUrl || ''
+      id: channel.id,
+      name: channel.name || channel.title,
+      image: channel.image || channel.logo,
+      preview: channel.preview,
+      categories,
+      categoryNames: categories,
+      url: channel.url || channel.sourceUrl || channel.href
     });
-    const normalized = `${mapped.id} ${mapped.name || fallback?.name || ''}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    if (!mapped.id || !fallback?.sourceUrl || !mapped.sourceUrl || /\b(playboy|sexyhot)\b/.test(normalized)) return null;
-    return { ...mapped, sourceUrl: fallback.sourceUrl, playbackMode: 'direct' };
+    const normalized = `${mapped.id} ${mapped.name}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (!mapped.id || !mapped.sourceUrl || /\b(playboy|sexyhot)\b/.test(normalized)) return null;
+    return { ...mapped, playbackMode: /\.m3u8(?:$|\?)/i.test(mapped.sourceUrl) ? 'hls' : 'external-page' };
   }).filter(Boolean);
 }
 
@@ -202,20 +151,14 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
   const localChannelsFile = resolveChannelsFile(config, channelsFile);
   const channelData = readChannelData(localChannelsFile);
   const staticChannels = channelData.channels.map(mapStaticChannel).filter((c) => c.id);
-  const embedFallbackById = new Map(channelData.channels.map((channel) => {
-    const mapped = mapStaticChannel(channel);
-    return [mapped.id, { ...mapped, playbackMode: 'direct' }];
-  }).filter(([id, channel]) => id && channel.sourceUrl));
   const staticCategories = Array.isArray(channelData.categories) ? channelData.categories : [];
   const epgSources = loadEpgSources(epgConfigFile);
   const liveBase = safeHttpUrl(config.LIVE_TV_API_BASE, 'LIVE_TV_API_BASE').toString().replace(/\/+$/, '');
   const embedBase = safeHttpUrl(config.EMBEDTV_API_BASE, 'EMBEDTV_API_BASE').toString().replace(/\/+$/, '');
   const timeoutMs = clampInt(config.DIRECT_PROVIDER_API_TIMEOUT_MS || config.PROVIDER_SOURCE_TIMEOUT_MS, 25000, 1000, 120000);
-  const embedTimeoutMs = clampInt(config.EMBEDTV_REQUEST_TIMEOUT_MS, 7000, 1000, 7000);
   const embedCanaisUrl = safeHttpUrl(config.EMBED_CANAIS_HOME || EMBED_CANAIS_HOME_DEFAULT, 'EMBED_CANAIS_HOME').toString();
   const embedCanaisTimeoutMs = clampInt(config.EMBED_CANAIS_TIMEOUT_MS, 25000, 1000, 120000);
   const cacheMs = clampInt(config.LIVE_TV_CACHE_MS, 300000, 0, 3600000);
-  const embedResolveCacheMs = clampInt(config.EMBEDTV_RESOLVE_CACHE_MS || config.LIVE_TV_RESOLVE_CACHE_MS, 600000, 0, 3600000);
   const configuredXtreamSources = xtreamSources == null
     ? loadXtreamSources({ appConfig: config })
     : xtreamSources.map(normalizeXtreamSource).filter(Boolean);
@@ -231,7 +174,6 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
   } catch { /* Logging must never interrupt startup. */ }
   let liveCache = new Map();
   let embedCache = new Map();
-  let embedResolveCache = new Map();
   let epgCache = null;
   let epgInFlight = null;
 
@@ -239,10 +181,10 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
   configureHttp(app, 'iracemaflix-tv-api', { rateLimit: 60 });
   app.get('/openapi.json', (_req, res) => res.type('application/json').sendFile(path.join(__dirname, 'openapi.json')));
 
-  async function upstream(base, endpoint, headers = {}, requestTimeoutMs = timeoutMs) {
+  async function upstream(base, endpoint, headers = {}) {
     const url = new URL(endpoint, `${base}/`);
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), requestTimeoutMs); timer.unref?.();
+    const timer = setTimeout(() => controller.abort(), timeoutMs); timer.unref?.();
     try {
       const response = await fetchImpl(url, { headers: { accept: 'application/json, text/plain, */*', 'user-agent': 'IracemaTV/1.5.5', ...headers }, signal: controller.signal });
       if (!response.ok) throw new Error(`upstream HTTP ${response.status}`);
@@ -258,7 +200,7 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
   async function embed(pathname) {
     const hit = embedCache.get(pathname); if (hit && hit.expires > Date.now()) return hit.value;
     try {
-      const value = await upstream(embedBase, pathname, { referer: String(config.EMBEDTV_SOURCE_REFERER || 'https://embedtv.my/') }, embedTimeoutMs);
+      const value = await upstream(embedBase, pathname, { referer: String(config.EMBEDTV_SOURCE_REFERER || 'https://embedtv.my/') });
       if (cacheMs > 0) embedCache.set(pathname, { value, expires: Date.now() + cacheMs });
       return value;
     } catch (error) {
@@ -271,20 +213,7 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
     }
   }
   async function getEmbedChannels() {
-    const mapped = mapEmbedChannels(await embed('/api/channels'), embedFallbackById);
-    return mapped.length ? mapped : mapEmbedChannels(channelData, embedFallbackById);
-  }
-  async function resolveLocalEmbedChannel(id) {
-    const cacheKey = String(id);
-    const hit = embedResolveCache.get(cacheKey);
-    if (hit && hit.expires > Date.now()) return hit.value;
-    const fallback = embedFallbackById.get(String(id));
-    if (!fallback) return null;
-    const normalized = `${fallback.id} ${fallback.name}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    if (/\b(playboy|sexyhot)\b/.test(normalized)) return null;
-    const value = { ...fallback, playbackMode: 'direct' };
-    if (embedResolveCacheMs > 0) embedResolveCache.set(cacheKey, { value, expires: Date.now() + embedResolveCacheMs });
-    return value;
+    return mapEmbedChannels(await embed('/api/channels'));
   }
   async function getEmbedCanaisChannels() {
     return cached('embedcanais-channels', async () => {
@@ -405,8 +334,8 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
   app.get('/api/v1/categories', async (req, res) => {
     try {
       const source = String(req.query.source || 'all');
-      if (!['all', 'embedtv', 'embedcanais', 'xtream'].includes(source)) return res.status(400).json({ error: 'source inválida', requestId: req.requestId });
-      let categories = source === 'xtream' || source === 'embedcanais' ? [] : staticCategories;
+      if (!['all', 'embedtv', 'embedcanais', 'guirepo', 'xtream'].includes(source)) return res.status(400).json({ error: 'source inválida', requestId: req.requestId });
+      let categories = source === 'xtream' || source === 'embedcanais' || source === 'guirepo' ? [] : staticCategories;
       let failedSources = [];
       let failedSourceDetails = [];
       let xtreamConfigured = configuredXtreamSources.length > 0;
@@ -421,6 +350,10 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
         failedSourceDetails = catalog.failedSourceDetails || [];
         xtreamConfigured = catalog.configured;
       }
+      if (source === 'guirepo' || source === 'all') {
+        try { categories = [...categories, ...(await guirepo.getCategories())]; }
+        catch { if (source === 'guirepo') throw new Error('Catálogo GuiRepo indisponível'); failedSources.push('guirepo'); }
+      }
       const seen = new Set();
       categories = categories.filter((category) => {
         const key = String(category.id || category.name || JSON.stringify(category));
@@ -433,7 +366,7 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
   app.get('/api/v1/channels', async (req, res) => {
     try {
       const source = String(req.query.source || 'all');
-      if (!['all', 'embedtv', 'embedcanais', 'live', 'xtream'].includes(source)) return res.status(400).json({ error: 'source inválida', requestId: req.requestId });
+      if (!['all', 'embedtv', 'embedcanais', 'guirepo', 'live', 'xtream'].includes(source)) return res.status(400).json({ error: 'source inválida', requestId: req.requestId });
       let items = [];
       let failedSources = [];
       let failedSourceDetails = [];
@@ -441,6 +374,7 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
       let xtreamConfigured = configuredXtreamSources.length > 0;
       if (source === 'embedtv') items = await getEmbedChannels();
       if (source === 'embedcanais') items = await getEmbedCanaisChannels();
+      if (source === 'guirepo') items = await guirepo.getChannels();
       if (source === 'live') {
         const [liveResult, embedCanaisResult] = await Promise.allSettled([getLiveChannels(), getEmbedCanaisChannels()]);
         if (liveResult.status === 'rejected') throw liveResult.reason;
@@ -458,8 +392,8 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
         xtreamConfigured = catalog.configured;
       }
       if (source === 'all') {
-        const [embedResult, embedCanaisResult, liveResult, xtreamResult] = await Promise.allSettled([
-          getEmbedChannels(), getEmbedCanaisChannels(), getLiveChannels(), xtream.getCatalog()
+        const [embedResult, embedCanaisResult, liveResult, xtreamResult, guirepoResult] = await Promise.allSettled([
+          getEmbedChannels(), getEmbedCanaisChannels(), getLiveChannels(), xtream.getCatalog(), guirepo.getChannels()
         ]);
         if (embedResult.status === 'fulfilled') items.push(...embedResult.value);
         else failedSources.push('embedtv');
@@ -479,6 +413,8 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
           sourceStatus = xtreamResult.value.sources;
           xtreamConfigured = xtreamResult.value.configured;
         } else failedSources.push('xtream');
+        if (guirepoResult.status === 'fulfilled') items.push(...guirepoResult.value);
+        else failedSources.push('guirepo');
       }
       const q = String(req.query.search || '').trim().toLowerCase();
       const category = String(req.query.category || '').trim().toLowerCase();
@@ -491,15 +427,25 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
       res.json({ items: items.slice(offset, offset + limit), total: items.length, offset, limit, xtreamConfigured, sources: sourceStatus, failedSources: [...new Set(failedSources)], failedSourceDetails, partial: failedSources.length > 0 });
     } catch { res.status(502).json({ error: 'API de TV ao vivo indisponível', requestId: req.requestId }); }
   });
+  app.get('/api/v1/channels/:id/streams', async (req, res) => {
+    try {
+      const id = String(req.params.id);
+      if (!id.startsWith('guirepo-')) return res.status(400).json({ error: 'A resolução GuiRepo requer um canal GuiRepo', requestId: req.requestId });
+      const streams = await guirepo.getStreams(id);
+      res.json({ items: streams, streams, total: streams.length, source: 'guirepo' });
+    } catch { res.status(502).json({ error: 'Streams GuiRepo indisponíveis', requestId: req.requestId }); }
+  });
   app.get('/api/v1/channels/:id', async (req, res) => {
     try {
       const id = String(req.params.id);
+      if (id.startsWith('guirepo-')) {
+        const item = await guirepo.getChannel(id);
+        return item ? res.json(item) : res.status(404).json({ error: 'Canal GuiRepo não encontrado', requestId: req.requestId });
+      }
       if (id.startsWith('embedcanais-')) {
         const item = (await getEmbedCanaisChannels()).find((channel) => channel.id === id);
         return item ? res.json(item) : res.status(404).json({ error: 'Canal não encontrado', requestId: req.requestId });
       }
-      const embedLocalItem = await resolveLocalEmbedChannel(id);
-      if (embedLocalItem) return res.json(embedLocalItem);
       const liveChannels = await getLiveChannels().catch(() => []);
       const liveItem = liveChannels.find((channel) => channel.id === id);
       if (liveItem) {
@@ -511,11 +457,39 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
       return embedItem ? res.json(addEmbedCanaisPlayers([embedItem], embedCanais)[0]) : res.status(404).json({ error: 'Canal não encontrado', requestId: req.requestId });
     } catch { return res.status(502).json({ error: 'Catálogo de canais indisponível', requestId: req.requestId }); }
   });
-  app.get('/api/v1/sports', async (_req, res) => { try { res.json({ items: arrayPayload(await cached('sports', () => upstream(liveBase, '/sports')), ['sports', 'events', 'items']) }); } catch { res.status(502).json({ error: 'Eventos esportivos indisponíveis' }); } });
+  app.get('/api/v1/sports', async (req, res) => {
+    try {
+      const source = String(req.query.source || 'all');
+      if (!['all', 'live', 'guirepo'].includes(source)) return res.status(400).json({ error: 'source inválida', requestId: req.requestId });
+      const items = [];
+      const failedSources = [];
+      if (source === 'all' || source === 'live') {
+        try { items.push(...arrayPayload(await cached('sports', () => upstream(liveBase, '/sports')), ['sports', 'events', 'items']).map((item) => ({ ...item, source: item.source || 'live-tv' }))); }
+        catch { failedSources.push('live-tv'); }
+      }
+      if (source === 'all' || source === 'guirepo') {
+        try { items.push(...await guirepo.getEvents()); }
+        catch { failedSources.push('guirepo'); }
+      }
+      res.json({ items, total: items.length, failedSources, partial: failedSources.length > 0 });
+    } catch { res.status(502).json({ error: 'Eventos esportivos indisponíveis' }); }
+  });
+  app.get('/api/v1/guirepo/events', async (_req, res) => { try { const items = await guirepo.getEvents(); res.json({ items, total: items.length, source: 'guirepo' }); } catch { res.status(502).json({ error: 'Eventos GuiRepo indisponíveis' }); } });
+  app.get('/api/v1/sports/:id/streams', async (req, res) => {
+    try {
+      const id = String(req.params.id);
+      if (!id.startsWith('guirepo-')) return res.status(400).json({ error: 'A resolução GuiRepo requer um evento GuiRepo', requestId: req.requestId });
+      const streams = await guirepo.getStreams(id);
+      res.json({ items: streams, streams, total: streams.length, source: 'guirepo' });
+    } catch { res.status(502).json({ error: 'Streams do evento GuiRepo indisponíveis', requestId: req.requestId }); }
+  });
   app.get('/api/v1/embedtv/events', async (_req, res) => { try { res.json({ items: arrayPayload(await embed('/api/events'), ['events', 'items', 'data']) }); } catch { res.status(502).json({ error: 'Eventos EmbedTV indisponíveis' }); } });
   app.get('/api/v1/embedtv/epg', async (_req, res) => { try { res.json({ items: arrayPayload(await embed('/api/epg_all'), ['channels', 'data', 'items']) }); } catch { res.status(502).json({ error: 'EPG EmbedTV indisponível' }); } });
   app.get('/api/v1/epg', async (req, res) => { try { const epg = await loadEpg(String(req.query.refresh || '') === '1'); const id = String(req.query.channelId || ''); res.json({ ...epg, channels: id ? epg.channels.filter((x) => x.id === id) : epg.channels, programmes: id ? epg.programmes.filter((x) => x.channel === id) : epg.programmes }); } catch { res.status(502).json({ error: 'Não foi possível carregar o EPG', channels: [], programmes: [] }); } });
-  app.get('/api/v1/live-tv/health', (_req, res) => res.json({ ok: true, staticChannels: staticChannels.length, categories: staticCategories.length, epgConfigured: epgSources.length > 0, liveTvConfigured: true, embedTvConfigured: true, embedCanaisConfigured: true, xtreamConfigured: configuredXtreamSources.length > 0, xtreamSources: xtream.listSources().map((source) => source.id) }));
+  app.get('/api/v1/live-tv/health', async (_req, res) => {
+    const guirepoHealth = await guirepo.health().catch((error) => ({ configured: true, channels: 0, events: 0, channelError: String(error?.message || error) }));
+    res.json({ ok: true, staticChannels: staticChannels.length, categories: staticCategories.length, epgConfigured: epgSources.length > 0, liveTvConfigured: true, embedTvConfigured: true, embedCanaisConfigured: true, guirepoConfigured: true, guirepo: guirepoHealth, xtreamConfigured: configuredXtreamSources.length > 0, xtreamSources: xtream.listSources().map((source) => source.id) });
+  });
   app.use((_req, res) => res.status(404).json({ error: 'Rota não encontrada' }));
   return app;
 }
