@@ -7,7 +7,7 @@ import {
   resolveUrl
 } from "../http.mjs";
 
-const MAIN_SITE = "https://embedtv.cc";
+const MAIN_SITE = "https://embedtv.my";
 const BASE_URL = "https://w1.ebtv.lat";
 const BLOCKED_IDS = new Set(["sexyhot", "playboy"]);
 
