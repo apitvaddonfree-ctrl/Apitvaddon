@@ -1,9 +1,9 @@
 {
   "source": "https://embedtv.my/api/channels",
-  "updatedAt": "2026-11-29T16:23:49.238Z",
+  "updatedAt": "2026-11-30T15:08:50.826Z",
   "complete": true,
   "total": 147,
-  "captured": 145,
+  "captured": 147,
   "categories": [
     {
       "id": 0,
@@ -56,7 +56,7 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/afazenda",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/afazenda",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
@@ -73,14 +73,13 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/afazenda2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/afazenda2",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
       ],
-      "errorTxt": null,
-      "captureStatus": "error",
-      "captureError": "timeout of 20000ms exceeded"
+      "errorTxt": "https://e209b026374bc08bb5bbd2bd3453e759.sv-nl-04-cloudfront-net.lat/stream/1b11feb4a141384d7d357dc0d1a09851/error.txt",
+      "captureStatus": "captured"
     },
     {
       "id": "afazenda3",
@@ -91,14 +90,13 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/afazenda3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/afazenda3",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
       ],
-      "errorTxt": null,
-      "captureStatus": "error",
-      "captureError": "timeout of 20000ms exceeded"
+      "errorTxt": "https://e209b026374bc08bb5bbd2bd3453e759.sv-nl-04-cloudfront-net.lat/stream/6f1fb09c8720fa430fcd1b5f967c73d6/error.txt",
+      "captureStatus": "captured"
     },
     {
       "id": "afazenda4",
@@ -109,7 +107,7 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda4.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/afazenda4",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/afazenda4",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
@@ -126,7 +124,7 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda5.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/afazenda5",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/afazenda5",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
@@ -143,7 +141,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/ae.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/ae",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/ae",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -160,7 +158,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/amc.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/amc",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/amc",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -177,7 +175,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/axn.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/axn",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/axn",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -194,7 +192,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/adultswim.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/adultswim",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/adultswim",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -211,7 +209,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/animalplanet.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/animalplanet",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/animalplanet",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -229,7 +227,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/aparecida.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/aparecida",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/aparecida",
       "categoryNames": [
         "Todos",
         "Variedades",
@@ -248,7 +246,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/bandnews.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/bandnews",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/bandnews",
       "categoryNames": [
         "Todos",
         "Noticias",
@@ -267,7 +265,7 @@
         5
       ],
       "preview": "https://img.faz-o-eli.online/bandrj.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/bandrj",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/bandrj",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -286,7 +284,7 @@
         5
       ],
       "preview": "https://img.faz-o-eli.online/bandsp.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/bandsp",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/bandsp",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -306,7 +304,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/bandsports.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/bandsports",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/bandsports",
       "categoryNames": [
         "Todos",
         "Esportes",
@@ -326,7 +324,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/cnnbrasil.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/cnnbrasil",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/cnnbrasil",
       "categoryNames": [
         "Todos",
         "Noticias",
@@ -345,7 +343,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/cancaonova.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/cancaonova",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/cancaonova",
       "categoryNames": [
         "Todos",
         "Variedades",
@@ -363,7 +361,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/cartoonnetwork.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/cartoonnetwork",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/cartoonnetwork",
       "categoryNames": [
         "Todos",
         "Infantil"
@@ -380,7 +378,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/cartoonito.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/cartoonito",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/cartoonito",
       "categoryNames": [
         "Todos",
         "Infantil"
@@ -397,7 +395,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/caze1.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/caze1",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/caze1",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -414,7 +412,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/caze2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/caze2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/caze2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -431,7 +429,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/caze3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/caze3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/caze3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -448,7 +446,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/cinemax.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/cinemax",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/cinemax",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -465,7 +463,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/combate.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/combate",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/combate",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -483,7 +481,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/cultura.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/cultura",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/cultura",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -501,7 +499,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoverychannel.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/discoverychannel",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/discoverychannel",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -518,7 +516,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoveryhh.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/discoveryhh",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/discoveryhh",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -535,7 +533,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoveryid.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/discoveryid",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/discoveryid",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -552,7 +550,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/discoverykids.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/discoverykids",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/discoverykids",
       "categoryNames": [
         "Todos",
         "Infantil"
@@ -570,7 +568,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/discoveryscience.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/discoveryscience",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/discoveryscience",
       "categoryNames": [
         "Todos",
         "Documentarios",
@@ -588,7 +586,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoverytheather.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/discoverytheather",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/discoverytheather",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -605,7 +603,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoveryturbo.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/discoveryturbo",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/discoveryturbo",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -622,7 +620,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoveryworld.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/discoveryworld",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/discoveryworld",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -640,7 +638,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/disneyplus1.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/disneyplus1",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/disneyplus1",
       "categoryNames": [
         "Todos",
         "Esportes",
@@ -659,7 +657,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/disneyplus2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/disneyplus2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/disneyplus2",
       "categoryNames": [
         "Todos",
         "Esportes",
@@ -678,7 +676,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/disneyplus3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/disneyplus3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/disneyplus3",
       "categoryNames": [
         "Todos",
         "Esportes",
@@ -696,7 +694,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/espn",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/espn",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -713,7 +711,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/espn2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/espn2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -730,7 +728,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/espn3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/espn3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -747,7 +745,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn4.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/espn4",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/espn4",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -764,7 +762,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn5.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/espn5",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/espn5",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -781,7 +779,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn6.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/espn6",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/espn6",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -798,7 +796,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/foodnetwork.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/foodnetwork",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/foodnetwork",
       "categoryNames": [
         "Todos",
         "Variedades"
@@ -815,7 +813,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/gnt.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/gnt",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/gnt",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -832,7 +830,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globoam.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globoam",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globoam",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -849,7 +847,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globodf.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globodf",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globodf",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -866,7 +864,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globoce.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globoce",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globoce",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -883,7 +881,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globoes.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globoes",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globoes",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -900,7 +898,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globomg.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globomg",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globomg",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -917,7 +915,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globogo.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globogo",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globogo",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -935,7 +933,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globonews.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globonews",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globonews",
       "categoryNames": [
         "Todos",
         "Noticias",
@@ -953,7 +951,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globonovelas.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globonovelas",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globonovelas",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -970,7 +968,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globopb.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globopb",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globopb",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -987,7 +985,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globope.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globope",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globope",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -1004,7 +1002,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globorj.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globorj",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globorj",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -1021,7 +1019,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globors.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globors",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globors",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -1038,7 +1036,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globosp.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/globosp",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/globosp",
       "categoryNames": [
         "Todos",
         "Abertos"
@@ -1055,7 +1053,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/gloob.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/gloob",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/gloob",
       "categoryNames": [
         "Todos",
         "Infantil"
@@ -1072,7 +1070,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbo.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/hbo",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/hbo",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1089,7 +1087,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbo2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/hbo2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/hbo2",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1106,7 +1104,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbofamily.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/hbofamily",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/hbofamily",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1123,7 +1121,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbomundi.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/hbomundi",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/hbomundi",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1140,7 +1138,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbopop.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/hbopop",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/hbopop",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1157,7 +1155,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hboplus.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/hboplus",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/hboplus",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1174,7 +1172,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hboxtreme.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/hboxtreme",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/hboxtreme",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1192,7 +1190,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/hgtv.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/hgtv",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/hgtv",
       "categoryNames": [
         "Todos",
         "Filmes e Séries",
@@ -1210,7 +1208,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/history.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/history",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/history",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -1227,7 +1225,7 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/history2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/history2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/history2",
       "categoryNames": [
         "Todos",
         "Documentarios"
@@ -1245,7 +1243,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/mtv.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/mtv",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/mtv",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -1263,7 +1261,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/masterchef.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/masterchef",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/masterchef",
       "categoryNames": [
         "Todos",
         "Variedades"
@@ -1280,7 +1278,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/max1.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/max1",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/max1",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1297,7 +1295,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/max2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/max2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/max2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1314,7 +1312,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/max3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/max3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/max3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1331,7 +1329,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/megapix.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/megapix",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/megapix",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1349,7 +1347,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/multishow.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/multishow",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/multishow",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -1367,7 +1365,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/off.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/off",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/off",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1384,7 +1382,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/paramountplus.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/paramountplus",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/paramountplus",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1401,7 +1399,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/paramountplus2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/paramountplus2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/paramountplus2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1417,7 +1415,7 @@
         0
       ],
       "preview": "https://img.faz-o-eli.online/playboy.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/playboy",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/playboy",
       "categoryNames": [
         "Todos"
       ],
@@ -1433,7 +1431,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/premiere",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/premiere",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1450,7 +1448,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/premiere2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/premiere2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1467,7 +1465,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/premiere3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/premiere3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1484,7 +1482,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere4.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/premiere4",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/premiere4",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1501,7 +1499,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere5.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/premiere5",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/premiere5",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1518,7 +1516,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere6.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/premiere6",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/premiere6",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1535,7 +1533,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere7.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/premiere7",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/premiere7",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1552,7 +1550,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere8.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/premiere8",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/premiere8",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1569,7 +1567,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/primevideo.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/primevideo",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/primevideo",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1586,7 +1584,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/primevideo2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/primevideo2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/primevideo2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1603,7 +1601,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/primevideo3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/primevideo3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/primevideo3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1620,7 +1618,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/primevideo4.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/primevideo4",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/primevideo4",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1639,7 +1637,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/recordmg.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/recordmg",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/recordmg",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -1660,7 +1658,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/recordrj.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/recordrj",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/recordrj",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -1681,7 +1679,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/recordsp.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/recordsp",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/recordsp",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -1702,7 +1700,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/recordgo.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/recordgo",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/recordgo",
       "categoryNames": [
         "Todos",
         "Abertos",
@@ -1722,7 +1720,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/redevida.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/redevida",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/redevida",
       "categoryNames": [
         "Todos",
         "Variedades",
@@ -1742,7 +1740,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/sbtrj.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sbtrj",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sbtrj",
       "categoryNames": [
         "Todos",
         "Noticias",
@@ -1763,7 +1761,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/sbtsp.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sbtsp",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sbtsp",
       "categoryNames": [
         "Todos",
         "Noticias",
@@ -1781,7 +1779,7 @@
         0
       ],
       "preview": "https://img.faz-o-eli.online/sexyhot.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sexyhot",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sexyhot",
       "categoryNames": [
         "Todos"
       ],
@@ -1797,7 +1795,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/sonychannel.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sonychannel",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sonychannel",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1814,7 +1812,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/space.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/space",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/space",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1831,7 +1829,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportynet.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sportynet",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sportynet",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1848,7 +1846,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportynetplus1.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sportynetplus1",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sportynetplus1",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1865,7 +1863,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportynetplus2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sportynetplus2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sportynetplus2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1882,7 +1880,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportynetplus3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sportynetplus3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sportynetplus3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1899,7 +1897,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportv.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sportv",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sportv",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1916,7 +1914,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportv2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sportv2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sportv2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1933,7 +1931,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportv3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sportv3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sportv3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1950,7 +1948,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportv4.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/sportv4",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/sportv4",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -1967,7 +1965,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/starchannel.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/starchannel",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/starchannel",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -1984,7 +1982,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/studiouniversal.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/studiouniversal",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/studiouniversal",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2001,7 +1999,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tcm.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/tcm",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/tcm",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2018,7 +2016,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tlc.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/tlc",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/tlc",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2035,7 +2033,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tnt.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/tnt",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/tnt",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2052,7 +2050,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tntnovelas.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/tntnovelas",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/tntnovelas",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2069,7 +2067,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tntseries.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/tntseries",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/tntseries",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2087,7 +2085,7 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/tvpaieterno.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/tvpaieterno",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/tvpaieterno",
       "categoryNames": [
         "Todos",
         "Variedades",
@@ -2105,7 +2103,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecineaction.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/telecineaction",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/telecineaction",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2122,7 +2120,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinecult.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/telecinecult",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/telecinecult",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2139,7 +2137,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinefun.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/telecinefun",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/telecinefun",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2156,7 +2154,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinepipoca.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/telecinepipoca",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/telecinepipoca",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2173,7 +2171,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinepremium.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/telecinepremium",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/telecinepremium",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2190,7 +2188,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinetouch.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/telecinetouch",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/telecinetouch",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2207,7 +2205,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/ufcfightpass.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/ufcfightpass",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/ufcfightpass",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -2224,7 +2222,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/universaltv.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/universaltv",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/universaltv",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2241,7 +2239,7 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/warnerchannel.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/warnerchannel",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/warnerchannel",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
@@ -2259,7 +2257,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/xsports.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/xsports",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/xsports",
       "categoryNames": [
         "Todos",
         "Esportes",
@@ -2278,7 +2276,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_abola.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_abola",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_abola",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2297,7 +2295,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_benficatv.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_benficatv",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_benficatv",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2316,7 +2314,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_canal11.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_canal11",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_canal11",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2335,7 +2333,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_eleven1.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_eleven1",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_eleven1",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2354,7 +2352,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_eleven2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_eleven2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_eleven2",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2373,7 +2371,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_eleven3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_eleven3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_eleven3",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2392,7 +2390,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv1.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_sportv1",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_sportv1",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2411,7 +2409,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv2.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_sportv2",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_sportv2",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2430,7 +2428,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv3.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_sportv3",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_sportv3",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2449,7 +2447,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv4.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_sportv4",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_sportv4",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2468,7 +2466,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv5.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_sportv5",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_sportv5",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2487,7 +2485,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv6.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_sportv6",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_sportv6",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2506,7 +2504,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv7.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/pt_sportv7",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/pt_sportv7",
       "categoryNames": [
         "Todos",
         "Portugal",
@@ -2525,7 +2523,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_chaves.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/24h_chaves",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/24h_chaves",
       "categoryNames": [
         "Todos",
         "Variedades",
@@ -2544,7 +2542,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_dragonball.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/24h_dragonball",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/24h_dragonball",
       "categoryNames": [
         "Todos",
         "Variedades",
@@ -2562,7 +2560,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/24h_friends.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/24h_friends",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/24h_friends",
       "categoryNames": [
         "Todos",
         "Variedades"
@@ -2580,7 +2578,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_naruto.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/24h_naruto",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/24h_naruto",
       "categoryNames": [
         "Todos",
         "Variedades",
@@ -2599,7 +2597,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_simpsons.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/24h_simpsons",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/24h_simpsons",
       "categoryNames": [
         "Todos",
         "Variedades",
@@ -2617,7 +2615,7 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/24h_odeiachris.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/24h_odeiachris",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/24h_odeiachris",
       "categoryNames": [
         "Todos",
         "Variedades"
@@ -2635,7 +2633,7 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_picapau.prev.png",
-      "url": "https://8235e28ae7a840192ab687180839e3ef.ebtv.lat/24h_picapau",
+      "url": "https://248b000f9b5a3becfafbd617619b9bcb.ebtv.lat/24h_picapau",
       "categoryNames": [
         "Todos",
         "Variedades",
