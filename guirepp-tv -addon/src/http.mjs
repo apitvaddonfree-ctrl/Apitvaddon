@@ -87,6 +87,7 @@ export function normalizeChannelKey(name = "") {
   let s = stripDiacritics(String(name).toLowerCase())
     .replace(/\[[^\]]*\]|\([^)]*\)/g, " ")
     .replace(/\b(assistir|ao\s+vivo|online|gratis|em|canal|full\s*hd|fhd|uhd|4k|hd|sd|h265|hevc|backup|op[cç][aã]o\s*\d+|sinal\s*\d+|server\s*\d+)\b/g, " ")
+    .replace(/\bop\s*\d+\b/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
@@ -137,8 +138,12 @@ export async function fetchText(url, { headers = {}, method = "GET", body, timeo
         ...headers
       }
     });
+    if (!res.ok) console.warn("[upstream]", new URL(url).hostname, res.status);
     const text = await res.text();
     return { ok: res.ok, status: res.status, text, url: res.url, contentType: res.headers.get("content-type") || "" };
+  } catch (error) {
+    console.warn("[upstream]", new URL(url).hostname, error.name, error.cause?.code || "");
+    throw error;
   } finally {
     clearTimeout(timer);
   }
