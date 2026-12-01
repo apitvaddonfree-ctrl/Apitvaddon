@@ -64,7 +64,9 @@ function parseEpgXml(xml, sourceId) {
 function mapStaticChannel(channel) {
   let sourceUrl = '';
   try { sourceUrl = safeHttpUrl(channel.url, 'URL do canal').toString(); } catch { /* catálogo ainda pode exibir o canal */ }
-  return { id: String(channel.id || ''), name: String(channel.name || '').slice(0, 200), image: String(channel.image || '').slice(0, 2000), preview: String(channel.preview || '').slice(0, 2000), categories: Array.isArray(channel.categories) ? channel.categories : [], categoryNames: Array.isArray(channel.categoryNames) ? channel.categoryNames.map(String) : [], source: 'embedtv', sourceUrl, playbackMode: 'external-page' };
+  const errorTxt = String(channel.errorTxt || channel.error_txt || channel.errorTxtUrl || channel.error_txt_url || '').trim();
+  const errorTxtUrl = String(channel.errorTxtUrl || channel.error_txt_url || errorTxt).trim();
+  return { id: String(channel.id || ''), name: String(channel.name || '').slice(0, 200), image: String(channel.image || '').slice(0, 2000), preview: String(channel.preview || '').slice(0, 2000), categories: Array.isArray(channel.categories) ? channel.categories : [], categoryNames: Array.isArray(channel.categoryNames) ? channel.categoryNames.map(String) : [], source: 'embedtv', sourceUrl, ...(errorTxt ? { errorTxt } : {}), ...(errorTxtUrl ? { errorTxtUrl } : {}), ...(channel.captureStatus ? { captureStatus: String(channel.captureStatus) } : {}), playbackMode: 'external-page' };
 }
 function arrayPayload(payload, keys = ['channels', 'events', 'sports', 'results', 'items']) {
   if (Array.isArray(payload)) return payload;
@@ -87,7 +89,10 @@ function mapEmbedChannels(payload) {
       preview: channel.preview,
       categories,
       categoryNames: categories,
-      url: channel.url || channel.sourceUrl || channel.href
+      url: channel.url || channel.sourceUrl || channel.href,
+      errorTxt: channel.errorTxt || channel.error_txt,
+      errorTxtUrl: channel.errorTxtUrl || channel.error_txt_url,
+      captureStatus: channel.captureStatus
     });
     const normalized = `${mapped.id} ${mapped.name}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     if (!mapped.id || !mapped.sourceUrl || /\b(playboy|sexyhot)\b/.test(normalized)) return null;
@@ -212,8 +217,21 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
       throw error;
     }
   }
-  async function getEmbedChannels() {
-    return mapEmbedChannels(await embed('/api/channels'));
+async function getEmbedChannels() {
+    const payload = await embed('/api/channels');
+    const fallback = readChannelData(localChannelsFile);
+    const fallbackById = new Map(fallback.channels.map((channel) => [String(channel?.id || ''), channel]));
+    const channels = arrayPayload(payload).map((channel) => {
+      const local = fallbackById.get(String(channel?.id || '')) || {};
+      return {
+        ...local,
+        ...channel,
+        errorTxt: channel?.errorTxt || channel?.error_txt || channel?.errorTxtUrl || channel?.error_txt_url || local.errorTxt || '',
+        captureStatus: channel?.captureStatus || local.captureStatus || ''
+      };
+    });
+    const categories = Array.isArray(payload?.categories) ? payload.categories : fallback.categories;
+    return mapEmbedChannels({ ...payload, categories, channels });
   }
   async function getEmbedCanaisChannels() {
     return cached('embedcanais-channels', async () => {
