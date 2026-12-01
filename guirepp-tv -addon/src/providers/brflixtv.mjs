@@ -115,12 +115,13 @@ export async function getBrFlixChannels() {
   }
 }
 
-export async function getBrFlixEvents() {
+export async function getBrFlixEvents({ strict = false } = {}) {
   try {
     const root = await fetchJson(`${MAIN_URL}/api/live/eventos`, {
       headers: { Referer: `${MAIN_URL}/futebol` },
       timeoutMs: 9000
     });
+    if (strict && !Array.isArray(root?.data)) throw new Error("Invalid agenda response");
     const arr = Array.isArray(root?.data) ? root.data : [];
     const out = [];
     for (const obj of arr) {
@@ -183,7 +184,8 @@ export async function getBrFlixEvents() {
       });
     }
     return out;
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     return [];
   }
 }

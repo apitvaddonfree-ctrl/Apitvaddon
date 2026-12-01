@@ -115,7 +115,7 @@ export async function getTvaCaboChannels() {
   }
 }
 
-export async function getTvaCaboEvents() {
+export async function getTvaCaboEvents({ strict = false } = {}) {
   try {
     const page = await fetchText(`${MAIN_URL}/esporte.html`, {
       headers: { Referer: `${MAIN_URL}/` },
@@ -127,6 +127,7 @@ export async function getTvaCaboEvents() {
       headers: { Referer: `${MAIN_URL}/esporte.html` },
       timeoutMs: 9000
     });
+    if (strict && !Array.isArray(root?.data)) throw new Error("Invalid agenda response");
     const arr = Array.isArray(root?.data) ? root.data : [];
     const out = [];
     for (const obj of arr) {
@@ -163,7 +164,8 @@ export async function getTvaCaboEvents() {
       });
     }
     return out;
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     return [];
   }
 }
