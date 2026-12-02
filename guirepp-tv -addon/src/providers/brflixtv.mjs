@@ -179,6 +179,12 @@ export async function getBrFlixEvents({ strict = false } = {}) {
         timeStr,
         sortKey,
         poster: poster ? resolveUrl(poster, MAIN_URL) : null,
+        card: (obj.home_logo || obj.time1) && (obj.away_logo || obj.time2) ? {
+          homeLogo: upgradePosterUrl(obj.home_logo || obj.time1),
+          awayLogo: upgradePosterUrl(obj.away_logo || obj.time2),
+          homeName: String(obj.time1_name || obj.home_team || title.split(/\s+x\s+/i)[0] || ""),
+          awayName: String(obj.time2_name || obj.away_team || title.split(/\s+x\s+/i)[1] || "")
+        } : null,
         targets,
         playUrl
       });
