@@ -1,3 +1,4 @@
+import { eventPoster } from "./event-cards.mjs";
 import { USER_AGENT, fetchText, normalizeChannelKey, originOf, stripDiacritics } from "./http.mjs";
 import { getBrFlixChannels, getBrFlixEvents, resolveBrFlixChannel, resolveBrFlixEvent } from "./providers/brflixtv.mjs";
 import { getEmbedTvCatalog, resolveEmbedTvBySlug, resolveEmbedTvPlayer } from "./providers/embedtv.mjs";
@@ -290,7 +291,7 @@ export function formatEventTitle(ev) {
   return `${prefix} ${ev.title}${comp}`;
 }
 
-export async function getMetaById(id) {
+export async function getMetaById(id, baseOrigin = "") {
   if (id.startsWith("grtv:ev:")) {
     await getUnifiedEvents();
     const ev = cache.eventsMap.get(id);
@@ -300,8 +301,8 @@ export async function getMetaById(id) {
       id: ev.id,
       type: "channel",
       name: formatEventTitle(ev),
-      poster: ev.poster || undefined,
-      background: ev.poster || undefined,
+      poster: eventPoster(ev, baseOrigin) || undefined,
+      background: eventPoster(ev, baseOrigin) || undefined,
       posterShape: "landscape",
       genres: ["Esportes", ev.statusBadge],
       description: `${ev.competition ? `${ev.competition} • ` : ""}Agendas: ${providers}. Fontes de reproducao consultadas ao abrir.`
@@ -497,7 +498,7 @@ export async function resolveStreamsById(id, { probe = true } = {}) {
   // Deduplicate by URL path (ignoring rotating query tokens), merging source badges
   const byUrl = new Map();
   const deduped = [];
-  for (const s of rawStreams) {
+  for (const s of rawStreams.sort(compareStreamPriority)) {
     if (!s || !s.url) continue;
     const dedupKey = JSON.stringify([s.url, s.referer || "", s.headers || {}]);
     const existing = byUrl.get(dedupKey);
@@ -512,11 +513,7 @@ export async function resolveStreamsById(id, { probe = true } = {}) {
     deduped.push(copy);
   }
 
-  deduped.sort((a, b) => {
-    const aTxt = /\.txt(\?|$)|error\.txt|bombrilhoso\.lat|cloudfront-net\.lat/i.test(a.url) ? 1 : 0;
-    const bTxt = /\.txt(\?|$)|error\.txt|bombrilhoso\.lat|cloudfront-net\.lat/i.test(b.url) ? 1 : 0;
-    return aTxt - bTxt;
-  });
+  deduped.sort(compareStreamPriority);
 
   // Workers reserve external requests for resolving all provider alternatives.
   // Optional playlist/segment probes are useful for local diagnostics only.
@@ -527,7 +524,7 @@ export async function resolveStreamsById(id, { probe = true } = {}) {
   for (const p of probed) {
     if (!p.ok) console.warn("[probe-unconfirmed]", p.s.source, new URL(p.s.url).hostname);
   }
-  return probed.sort((a, b) => Number(b.ok) - Number(a.ok)).map(({s, ok}) => ({...s, label: ok ? s.label : `${s.label} - Disponibilidade nao confirmada`}));
+  return probed.sort((a, b) => brFlixPriority(a.s) - brFlixPriority(b.s) || Number(b.ok) - Number(a.ok)).map(({s, ok}) => ({...s, label: ok ? s.label : `${s.label} - Disponibilidade nao confirmada`}));
 }
 
 // Workers can serve consecutive requests from different isolates. Share catalog
@@ -581,4 +578,13 @@ export function getUnifiedChannels(force = false) {
 }
 export function getUnifiedEvents(force = false) {
   return sharedCatalog("events", force, loadUnifiedEvents, EVENTS_TTL_MS);
+}
+
+// Apply after all resolvers and deduplication, including badges shared by providers.
+function brFlixPriority(stream) {
+  return /\bBRFlix(?: TV)?\b/i.test(stream.source || "") ? 0 : 1;
+}
+export function compareStreamPriority(a, b) {
+  const disguised = s => /\.txt(\?|$)|error\.txt|bombrilhoso\.lat|cloudfront-net\.lat/i.test(s.url) ? 1 : 0;
+  return brFlixPriority(a) - brFlixPriority(b) || disguised(a) - disguised(b);
 }

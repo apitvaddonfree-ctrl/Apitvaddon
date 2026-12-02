@@ -1,3 +1,4 @@
+import { eventPoster, eventCardResponse } from "./event-cards.mjs";
 import {
   GENRES,
   formatEventTitle,
@@ -17,7 +18,7 @@ const CORS_HEADERS = {
 export function getManifest() {
   return {
     id: "com.guirepo.tv.br",
-    version: "1.2.0",
+    version: "1.2.2",
     name: "GuiRepo TV & Esportes BR",
     description:
       "Canais ao Vivo e Agenda Esportiva unificados (BRFlix TV, EmbedTV, TV a Cabo, RedeCanais TV e Rei dos Embeds).",
@@ -121,13 +122,13 @@ function channelToMetaPreview(ch) {
   };
 }
 
-function eventToMetaPreview(ev) {
+function eventToMetaPreview(ev, baseOrigin) {
   const providers = [...new Set(ev.entries.map((e) => e.providerLabel))];
   return {
     id: ev.id,
     type: "channel",
     name: formatEventTitle(ev),
-    poster: ev.poster || undefined,
+    poster: eventPoster(ev, baseOrigin) || undefined,
     posterShape: "landscape",
     genres: ["Esportes", ev.statusBadge],
     description: `${ev.competition ? `${ev.competition} - ` : ""}Agendas: ${providers.join(", ")}. Fontes de reproducao consultadas ao abrir.`
@@ -289,6 +290,12 @@ export async function handleRequest(request) {
   const path = reqUrl.pathname;
   const baseOrigin = `${reqUrl.protocol}//${reqUrl.host}`;
 
+  if (path.startsWith("/event-card/")) {
+    const id = decodeURIComponent(path.slice("/event-card/".length).replace(/\.png$/, ""));
+    const event = (await getUnifiedEvents()).find(ev => ev.id === id);
+    return eventCardResponse(request, event);
+  }
+
   if (path === "/" || path === "/health") {
     return jsonResponse(
       {
@@ -332,7 +339,7 @@ export async function handleRequest(request) {
           stripDiacritics(`${ev.title} ${ev.competition}`.toLowerCase()).includes(search)
         );
       }
-      return jsonResponse({ metas: events.slice(skip, skip + pageSize).map(eventToMetaPreview) }, 200, 120);
+      return jsonResponse({ metas: events.slice(skip, skip + pageSize).map(ev => eventToMetaPreview(ev, baseOrigin)) }, 200, 120);
     }
 
     let channels = await getUnifiedChannels();
@@ -364,7 +371,7 @@ export async function handleRequest(request) {
   const metaM = /^\/meta\/([^/]+)\/(.+)\.json$/i.exec(path);
   if (metaM) {
     const id = decodeURIComponent(metaM[2]);
-    const meta = await getMetaById(id);
+    const meta = await getMetaById(id, baseOrigin);
     return jsonResponse({ meta: meta || null }, meta ? 200 : 404, 120);
   }
 
