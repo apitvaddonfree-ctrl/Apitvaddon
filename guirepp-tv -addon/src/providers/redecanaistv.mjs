@@ -1,7 +1,8 @@
 import { fetchJson } from "../http.mjs";
-import { resolveEmbedTvPlayer } from "./embedtv.mjs";
+import { isEmbedTvPlayerUrl, resolveEmbedTvPlayer } from "./embedtv.mjs";
 import {
   decodeHtmlEntities,
+  extractDataCStreams,
   fetchText,
   isBlocked,
   makeStream,
@@ -80,10 +81,15 @@ function decodeRdcHtml(html) {
 async function resolveInEmbed(startUrl) {
   let url = startUrl, referer = `${MAIN_URL}/`;
   for (let hop = 0; hop < 4; hop++) {
-    if (/embedtv\./i.test(url)) return resolveEmbedTvPlayer(url, "RedeCanais TV");
+    if (isEmbedTvPlayerUrl(url)) return resolveEmbedTvPlayer(url, "RedeCanais TV", "RedeCanais TV");
     const res = await fetchText(url, {headers:{Referer:referer}, timeoutMs:9000});
     if (!res.ok) return [];
     const html = decodeRdcHtml(res.text);
+    const configured = extractDataCStreams(html);
+    if (configured.length) return configured.map((media,index) => makeStream({
+      source:"RedeCanais TV",label:configured.length>1 ? `RedeCanais TV - Sinal ${index+1}` : "RedeCanais TV",
+      url:media,referer:url,origin:new URL(url).origin,refresh:{kind:"data-c",url,referer,index}
+    })).filter(Boolean);
     const media = /https?:\/\/[^\s"'<>]+\.m3u8[^\s"'<>]*/i.exec(html);
     if (media) {
       const direct = media[0].replace(/\\u0026/g,"&").replace(/\\\//g,"/");
@@ -120,7 +126,7 @@ export async function resolveRedeCanaisTvChannel(target) {
       const data = await fetchJson(`${api}${encodeURIComponent(option[1])}/${encodeURIComponent(type)}/${encodeURIComponent(num)}`, {headers:{Referer:channelUrl}, timeoutMs:9000});
       const url = data?.embed_url;
       if (!url || !/^https?:/.test(url)) return [];
-      const streams = /embedtv\./i.test(url) ? await resolveEmbedTvPlayer(url, "RedeCanais TV") : await resolveInEmbed(url);
+      const streams = await resolveInEmbed(url);
       return streams.map(s => ({...s, source:"RedeCanais TV", label:`RedeCanais TV - Opcao ${num}`}));
     }));
     return results.flatMap(r => r.status === "fulfilled" ? r.value : []);
@@ -187,14 +193,20 @@ async function resolveGaChannel(channelUrl) {
     const fullUrl = resolveUrl(channelUrl, GA_URL);
     if (!fullUrl) return [];
     const page = await fetchText(fullUrl, { headers: { Referer: `${GA_URL}/canais-de-tv/` }, timeoutMs: 8000 });
-    const ifrM = PLAYER_IFRAME_RE.exec(page.text || "");
+    const ifrM = PLAYER_IFRAME_RE.exec(page.text || "") ||
+      [...(page.text || "").matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)]
+        .find(m => isEmbedTvPlayerUrl(resolveUrl(decodeHtmlEntities(m[1]), GA_URL)));
     if (!ifrM) return [];
     const iframeUrl = resolveUrl(ifrM[1], GA_URL);
+    if (isEmbedTvPlayerUrl(iframeUrl)) return resolveEmbedTvPlayer(iframeUrl, "RedeCanais TV", "RedeCanais TV");
     const player = await fetchText(iframeUrl, { headers: { Referer: fullUrl }, timeoutMs: 8000 });
     const playerHtml = player.text || "";
     const srcM = SRC_VAR_RE.exec(playerHtml);
     const streamUrl = (srcM && srcM[1].replace(/\\\//g, "/").trim()) || (M3U8_RE.exec(playerHtml) || [])[0];
-    if (!streamUrl) return [];
+    if (!streamUrl) {
+      const nested = /<iframe[^>]+src=["']([^"']+)["']/i.exec(playerHtml);
+      return nested ? await resolveInEmbed(resolveUrl(decodeHtmlEntities(nested[1]), iframeUrl)) : [];
+    }
     const st = makeStream({
       source: "RedeCanais TV",
       label: "RedeCanais TV",

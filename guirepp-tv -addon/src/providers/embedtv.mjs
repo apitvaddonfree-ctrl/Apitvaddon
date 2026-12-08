@@ -24,8 +24,26 @@ function normalizePlayerUrl(raw, channelId) {
   const trimmed = String(raw || "").trim();
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
   if (trimmed.startsWith("//")) return `https:${trimmed}`;
+  if (trimmed.startsWith("/")) return `${BASE_URL}${trimmed}`;
   if (trimmed) return `https://${trimmed}`;
   return `${BASE_URL}/${channelId}`;
+}
+
+// Player frontends only: media CDN URLs must never be rewritten.
+const LEGACY_PLAYER_HOST = /^(?:(?:[a-z0-9-]+\.)?embedtv\.(?:cc|lat|cv|my)|delna76eiyecm\.cloudfront\.net)$/i;
+export function isEmbedTvPlayerUrl(raw) {
+  try {
+    const u = new URL(raw);
+    return /^https?:$/.test(u.protocol) &&
+      (LEGACY_PLAYER_HOST.test(u.hostname) || /^(?:[a-z0-9-]+\.)*ebtv\.lat$/i.test(u.hostname)) &&
+      !/\.(?:m3u8|mp4|ts|txt|woff|key)$/i.test(u.pathname);
+  } catch { return false; }
+}
+function currentPlayerUrl(url) {
+  try {
+    const u = new URL(url);
+    return isEmbedTvPlayerUrl(url) && LEGACY_PLAYER_HOST.test(u.hostname) ? `${BASE_URL}${u.pathname}${u.search}${u.hash}` : url;
+  } catch { return url; }
 }
 
 export async function getEmbedTvCatalog({ strict = false } = {}) {
@@ -69,7 +87,7 @@ export async function getEmbedTvCatalog({ strict = false } = {}) {
 
         const inputM = /<input\b[^>]*readonly[^>]*value=["']([^"']+)["']|<input\b[^>]*value=["']([^"']+)["'][^>]*readonly/i.exec(body);
         const inputVal = (inputM && (inputM[1] || inputM[2])) || "";
-        const playerUrl = normalizePlayerUrl(inputVal, channelId);
+        const playerUrl = currentPlayerUrl(normalizePlayerUrl(inputVal, channelId));
         const poster = fixImageUrl(rawImg);
 
         if (isEvento) {
@@ -126,10 +144,10 @@ export async function resolveEmbedTvBySlug(rawSlug, label = "EmbedTV") {
   return resolveEmbedTvPlayer(`${BASE_URL}/${mapped}`, label);
 }
 
-export async function resolveEmbedTvPlayer(playerUrl, label = "EmbedTV") {
+export async function resolveEmbedTvPlayer(playerUrl, label = "EmbedTV", source = "EmbedTV") {
   try {
     let cleanUrl = normalizePlayerUrl(String(playerUrl || "").split("?")[0], "");
-    cleanUrl = cleanUrl.replace(/^https?:\/\/(?:[a-z0-9-]+\.)?embedtv\.(?:cc|lat|cv|my)/i, BASE_URL);
+    cleanUrl = currentPlayerUrl(cleanUrl);
     const res = await fetchText(cleanUrl, {
       headers: {
         Referer: `${MAIN_SITE}/`,
@@ -140,7 +158,7 @@ export async function resolveEmbedTvPlayer(playerUrl, label = "EmbedTV") {
       },
       timeoutMs: 7000
     });
-    if (!res.ok) return [];
+    if (!res.ok) { console.warn("[embedtv-resolve]", new URL(cleanUrl).hostname, `HTTP ${res.status}`); return []; }
     const html = res.text;
     if (!html || /Content Removed by DMCA/i.test(html)) return [];
     let streamUrl = null;
@@ -162,11 +180,11 @@ export async function resolveEmbedTvPlayer(playerUrl, label = "EmbedTV") {
       if (dsM) streamUrl = dsM[1].replace(/\\\//g, "/");
     }
 
-    if (!streamUrl) return [];
+    if (!streamUrl) { console.warn("[embedtv-resolve]", new URL(cleanUrl).hostname, "no stream in HTML"); return []; }
     streamUrl = streamUrl.replace("xn--d1ma04s8hp12.cloudfront.lat", "d1ma04s8hp12.cloudfront.lat");
 
     const st = makeStream({
-      source: "EmbedTV",
+      source,
       label,
       url: streamUrl,
       referer: `${BASE_URL}/`,
@@ -178,7 +196,8 @@ export async function resolveEmbedTvPlayer(playerUrl, label = "EmbedTV") {
       }
     });
     return st ? [st] : [];
-  } catch {
+  } catch (error) {
+    console.warn("[embedtv-resolve]", error.name, error.message);
     return [];
   }
 }

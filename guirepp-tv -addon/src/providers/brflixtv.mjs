@@ -1,3 +1,4 @@
+import { isEmbedTvPlayerUrl, resolveEmbedTvPlayer } from "./embedtv.mjs";
 import {
   fetchJson,
   fetchText,
@@ -29,6 +30,17 @@ function unwrapStreamProxyUrl(rawUrl) {
   return resolveUrl(trimmed, MAIN_URL);
 }
 
+export function brFlixPlaybackUrl(raw) {
+  const resolved = resolveUrl(raw, MAIN_URL);
+  try {
+    const url = new URL(resolved);
+    if (/^https?:$/.test(url.protocol) && !url.username && !url.password && ["rfc-infinite.top", "apontaaimeupatrao.lat"].includes(url.hostname)) {
+      return `${MAIN_URL}/api/stream-proxy?url=${encodeURIComponent(resolved)}`;
+    }
+  } catch {}
+  return resolved;
+}
+
 function upgradePosterUrl(raw) {
   const s = resolveUrl(String(raw || "").trim(), MAIN_URL);
   if (!s) return null;
@@ -53,13 +65,14 @@ function parseResolveJson(root) {
     if (!unwrapped || seen.has(unwrapped)) return;
     seen.add(unwrapped);
     const ref = isDisguisedTxtStream(unwrapped) ? "https://w1.ebtv.lat/" : `${MAIN_URL}/`;
-    streams.push({ label, url: unwrapped, referer: ref });
+    const playable = brFlixPlaybackUrl(raw);
+    streams.push({ label, url: playable, referer: playable.includes("/api/stream-proxy?") ? `${MAIN_URL}/` : ref });
   };
 
   if (Array.isArray(root.directStreams)) {
     root.directStreams.forEach((obj, i) => {
       if (!obj) return;
-      const src = obj.src || obj.proxiedUrl || "";
+      const src = obj.proxiedUrl || obj.src || "";
       const label = obj.label || obj.provider || `Sinal ${i + 1}`;
       addStream(src, label);
     });
@@ -68,8 +81,7 @@ function parseResolveJson(root) {
     addStream(root.hlsUrl, root.hlsProvider || "BRFlix HD");
   }
 
-  const standard = streams.filter((s) => !isDisguisedTxtStream(s.url));
-  const finalStreams = standard.length > 0 ? standard : streams;
+  const finalStreams = streams.sort((a,b) => Number(isDisguisedTxtStream(a.url)) - Number(isDisguisedTxtStream(b.url)));
 
   const fallbacks = [];
   if (Array.isArray(root.fallbackEmbeds)) {
@@ -201,9 +213,22 @@ async function resolveFallbackEmbed(embedUrl, label) {
   let referer = `${MAIN_URL}/futebol`;
   for (let hop = 0; hop < 3; hop++) {
     try {
+      if (isEmbedTvPlayerUrl(current)) return resolveEmbedTvPlayer(current, `BRFlix TV • ${label}`, "BRFlix TV");
       const res = await fetchText(current, { headers: { Referer: referer }, timeoutMs: 8000 });
       const html = res.text || "";
       const origin = originOf(current, MAIN_URL);
+      const sourcesMatch = /var\s+sources\s*=\s*(\[[\s\S]*?\]);/.exec(html);
+      if (sourcesMatch) {
+        const options = await Promise.allSettled(JSON.parse(sourcesMatch[1]).map(async (option, index) => {
+          let url = String(option.src || "").replace(/\\\//g, "/");
+          const ref = option.ref ? new URL(String(option.ref).replace(/\\\//g, "/"), current).href : null;
+          if (!url && ref) url = (await fetchJson(ref, {method:"POST", headers:{Referer:current, Origin:origin}, timeoutMs:7000}))?.src || "";
+          return makeStream({source:"BRFlix TV",label:`BRFlix TV • ${label} - ${option.label || `Sinal ${index+1}`}`,url,referer:current,origin,
+            refresh:ref ? {kind:"json",url:ref,referer:current} : null});
+        }));
+        const found = options.flatMap(r => r.status === "fulfilled" && r.value ? [r.value] : []);
+        if(found.length) return found;
+      }
       const srcM = CONST_SRC_RE.exec(html);
       const direct = (srcM && srcM[1]) || (M3U8_RE.exec(html) || [])[0];
       if (direct) {

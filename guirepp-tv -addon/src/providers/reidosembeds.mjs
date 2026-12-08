@@ -180,7 +180,8 @@ async function resolvePlayerChain(startUrl, initialReferer, label) {
             label: `${label} - ${s?.label || `Fonte ${j + 1}`}`,
             url: src,
             referer: currentUrl,
-            origin
+            origin,
+            refresh: s?.ref ? {kind:"json",url:new URL(s.ref,currentUrl).href,referer:currentUrl} : null
           });
           if (st) streams.push(st);
         }
