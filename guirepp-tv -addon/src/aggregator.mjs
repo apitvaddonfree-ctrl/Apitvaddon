@@ -329,6 +329,14 @@ export async function getMetaById(id, baseOrigin = "") {
 }
 
 async function resolveSingleChannelSource(src) {
+  return (await resolveSingleChannelTarget(src)).map(stream => ({...stream, providerId:src.provider}));
+}
+
+async function resolveSingleEventEntry(entry) {
+  return (await resolveSingleEventTarget(entry)).map(stream => ({...stream, providerId:entry.provider}));
+}
+
+async function resolveSingleChannelTarget(src) {
   const t = src.target;
   if (!t) return [];
   switch (t.kind) {
@@ -347,7 +355,7 @@ async function resolveSingleChannelSource(src) {
   }
 }
 
-async function resolveSingleEventEntry(ev) {
+async function resolveSingleEventTarget(ev) {
   switch (ev.provider) {
     case "brflixtv":
       return resolveBrFlixEvent(ev);
@@ -366,7 +374,7 @@ async function resolveSingleEventEntry(ev) {
   }
 }
 
-async function resolveCrossProviderChannelsForEvent(ev) {
+async function resolveCrossProviderChannelsForEvent(ev, provider = null) {
   const channelCandidates = [];
   const seenKeys = new Set();
 
@@ -395,17 +403,17 @@ async function resolveCrossProviderChannelsForEvent(ev) {
     if (matched) {
       const hasEmbedTv = matched.sources.some((s) => s.provider === "embedtv");
       for (const src of matched.sources) {
-        if (src.provider === "brflixtv") continue;
+        if (src.provider === "brflixtv" || (provider && src.provider !== provider)) continue;
         tasks.push(
           resolveSingleChannelSource(src).then((list) =>
             list.map((st) => ({ ...st, label: `${st.label} (${matched.name})` }))
           )
         );
       }
-      if (!hasEmbedTv) {
+      if (!hasEmbedTv && (!provider || provider === "embedtv")) {
         tasks.push(resolveEmbedTvBySlug(matched.key, `EmbedTV • ${matched.name}`));
       }
-    } else {
+    } else if (!provider || provider === "embedtv") {
       tasks.push(resolveEmbedTvBySlug(cand.altKey || cand.key, `EmbedTV • ${cand.label}`));
     }
   }
@@ -464,7 +472,7 @@ async function probeStreamLive(stream) {
   }
 }
 
-export async function resolveStreamsById(id, { probe = true } = {}) {
+export async function resolveStreamsById(id, { probe = true, provider = null } = {}) {
   let rawStreams = [];
 
   if (id.startsWith("grtv:ev:")) {
@@ -472,8 +480,8 @@ export async function resolveStreamsById(id, { probe = true } = {}) {
     const ev = cache.eventsMap.get(id);
     if (!ev) return [];
     const [directSettled, crossStreams] = await Promise.all([
-      Promise.allSettled(ev.entries.map((entry) => resolveSingleEventEntry(entry))),
-      resolveCrossProviderChannelsForEvent(ev)
+      Promise.allSettled(ev.entries.filter(entry => !provider || entry.provider === provider).map((entry) => resolveSingleEventEntry(entry))),
+      resolveCrossProviderChannelsForEvent(ev, provider)
     ]);
     rawStreams = [
       ...directSettled.flatMap((r) => (r.status === "fulfilled" ? r.value : [])),
@@ -484,18 +492,18 @@ export async function resolveStreamsById(id, { probe = true } = {}) {
     const ch = cache.channelsMap.get(id);
     if (!ch) return [];
     const hasEmbedTv = ch.sources.some((s) => s.provider === "embedtv");
-    const tasks = ch.sources.map((src) => resolveSingleChannelSource(src).then(list => {
+    const tasks = ch.sources.filter(src => !provider || src.provider === provider).map((src) => resolveSingleChannelSource(src).then(list => {
       console.info("[resolved]", src.provider, ch.key, list.length);
       return list;
     }));
-    if (!hasEmbedTv) {
+    if (!hasEmbedTv && (!provider || provider === "embedtv")) {
       tasks.push(resolveEmbedTvBySlug(ch.key, `EmbedTV • ${ch.name}`));
     }
     const settled = await Promise.allSettled(tasks);
     rawStreams = settled.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
   }
 
-  // Deduplicate by URL path (ignoring rotating query tokens), merging source badges
+  // Preserve distinct URLs and request contexts, merging badges only for identical streams.
   const byUrl = new Map();
   const deduped = [];
   for (const s of rawStreams.sort(compareStreamPriority)) {
@@ -514,6 +522,17 @@ export async function resolveStreamsById(id, { probe = true } = {}) {
   }
 
   deduped.sort(compareStreamPriority);
+
+  // Stable playback addresses use provider + label, so retain same-named alternatives.
+  const labels = new Set();
+  for (const stream of deduped) {
+    const original = stream.label;
+    let index = 2;
+    while (labels.has(JSON.stringify([stream.providerId,stream.label]))) {
+      stream.label = `${original} - Alternativa ${index++}`;
+    }
+    labels.add(JSON.stringify([stream.providerId,stream.label]));
+  }
 
   // Workers reserve external requests for resolving all provider alternatives.
   // Optional playlist/segment probes are useful for local diagnostics only.

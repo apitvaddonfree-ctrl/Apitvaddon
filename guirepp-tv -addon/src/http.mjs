@@ -181,7 +181,22 @@ export function decodeBase64ToUtf8(input) {
   }
 }
 
-export function makeStream({ source, label, url, referer, origin, userAgent = USER_AGENT, extraHeaders = {} }) {
+export function extractDataCStreams(html) {
+  const value = /data-c=["']([^"']+)["']/i.exec(html)?.[1];
+  if (!value) return [];
+  try {
+    const root = JSON.parse(decodeBase64ToUtf8(value.trim().split("").reverse().join("")));
+    return [...new Set((Array.isArray(root?.u) ? root.u : []).filter(u => typeof u === "string" && /^https?:\/\//.test(u)).map(u => u.replace(/\\\//g, "/")))];
+  } catch { return []; }
+}
+
+export function needsHlsProxy(stream) {
+  const raw = String(stream?.url || "");
+  try { const url = new URL(raw); if (url.hostname === "brflix.online" && url.pathname === "/api/stream-proxy") return false; } catch {}
+  return /\.txt(\?|$)|error\.txt|__index|bombrilhoso\.lat|cloudfront-net\.lat/i.test(raw);
+}
+
+export function makeStream({ source, label, url, referer, origin, userAgent = USER_AGENT, extraHeaders = {}, refresh = null }) {
   const cleanUrl = String(url || "").trim().replace(/\\\//g, "/");
   if (!cleanUrl.startsWith("http")) return null;
   const reqHeaders = {
@@ -200,6 +215,7 @@ export function makeStream({ source, label, url, referer, origin, userAgent = US
     label: label || source,
     url: cleanUrl,
     referer: referer || "",
-    headers: reqHeaders
+    headers: reqHeaders,
+    ...(refresh ? {renewable:true, refresh} : {})
   };
 }

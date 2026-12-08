@@ -1,3 +1,5 @@
+import {playbackUrl, seedPlaybackStreams, handleRenewablePlaylist} from "./playback.mjs";
+import {brFlixPlaybackUrl} from "./providers/brflixtv.mjs";
 import { eventPoster, eventCardResponse } from "./event-cards.mjs";
 import {
   GENRES,
@@ -7,7 +9,7 @@ import {
   getUnifiedEvents,
   resolveStreamsById
 } from "./aggregator.mjs";
-import { USER_AGENT, fetchText, originOf, stripDiacritics } from "./http.mjs";
+import { USER_AGENT, fetchText, originOf, stripDiacritics, needsHlsProxy } from "./http.mjs";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -18,7 +20,7 @@ const CORS_HEADERS = {
 export function getManifest() {
   return {
     id: "com.guirepo.tv.br",
-    version: "1.2.2",
+    version: "1.2.9",
     name: "GuiRepo TV & Esportes BR",
     description:
       "Canais ao Vivo e Agenda Esportiva unificados (BRFlix TV, EmbedTV, TV a Cabo, RedeCanais TV e Rei dos Embeds).",
@@ -135,16 +137,25 @@ function eventToMetaPreview(ev, baseOrigin) {
   };
 }
 
-function needsHlsProxy(s) {
-  const u = String(s?.url || "").toLowerCase();
-  return /\.txt(\?|$)|error\.txt|__index|bombrilhoso\.lat|cloudfront-net\.lat/i.test(u);
+function isRenewableBrFlixUrl(raw) {
+  try {
+    const url = new URL(raw);
+    return !/[\r\n]/.test(raw) && /^https?:$/.test(url.protocol) && !url.username && !url.password &&
+      ["rfc-infinite.top", "apontaaimeupatrao.lat"].includes(url.hostname);
+  } catch { return false; }
 }
 
-function toStremioStream(s, baseOrigin) {
+function toStremioStream(s, baseOrigin, id) {
+  if (s.refresh && s.providerId) return {
+    name:s.source, title:`${s.label}\nAo Vivo • HLS`,type:"hls",url:playbackUrl(id,s,baseOrigin),
+    behaviorHints:{notWebReady:true,filename:"live.m3u8",proxyHeaders:{request:s.headers}}
+  };
+  const bootstrap = baseOrigin && /\bBRFlix\b/i.test(s.source || "") && isRenewableBrFlixUrl(s.url);
+  const typedHls = bootstrap || /^https:\/\/brflix\.online\/api\/stream-proxy\?/.test(s.url || "");
   // Disguised .txt manifests and .woff segment CDNs (EmbedTV, Rei dos Embeds, RedeCanais)
   // are proxied through /hls.m3u8 + /seg.ts so ExoPlayer/NuvioTV always receives clean
   // application/vnd.apple.mpegurl + video/mp2t with required Referer/Origin headers.
-  if (needsHlsProxy(s) && baseOrigin) {
+  if (needsHlsProxy(s) && baseOrigin && !bootstrap) {
     const proxyUrl = `${baseOrigin}/hls.m3u8?u=${encodeURIComponent(s.url)}&r=${encodeURIComponent(s.referer || "")}`;
     return {
       name: s.source,
@@ -158,11 +169,14 @@ function toStremioStream(s, baseOrigin) {
   return {
     name: s.source,
     title: `${s.label}\nAo Vivo • HLS`,
-    url: s.url,
+    url: bootstrap ? `${baseOrigin}/brflix.m3u8?u=${encodeURIComponent(s.url)}` : s.url,
+    ...(typedHls ? {type:"hls"} : {}),
     behaviorHints: {
       notWebReady: true,
+      ...(typedHls ? {filename:"live.m3u8"} : {}),
       proxyHeaders: {
-        request: s.headers
+        request: s.headers,
+        ...(typedHls ? {response:{"Content-Type":"application/vnd.apple.mpegurl"}} : {})
       }
     }
   };
@@ -312,6 +326,21 @@ export async function handleRequest(request) {
     return jsonResponse(getManifest(), 200, 300);
   }
 
+  // Stateless bootstrap: Media3 reloads the renewable origin, not a short-lived redirect.
+  // No playlists or video are fetched by the Worker on this route.
+  if (path === "/brflix.m3u8") {
+    const original = reqUrl.searchParams.get("u") || "";
+    if (!isRenewableBrFlixUrl(original)) return new Response("Invalid BRFlix origin", {status:400, headers:CORS_HEADERS});
+    const master = `#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=4000000\n${brFlixPlaybackUrl(original)}\n`;
+    return new Response(request.method === "HEAD" ? null : master, {headers:{
+      "Content-Type":"application/vnd.apple.mpegurl",
+      "Cache-Control":"no-store",
+      ...CORS_HEADERS
+    }});
+  }
+
+  if (path === "/live.m3u8") return handleRenewablePlaylist(request, baseOrigin);
+
   if (path === "/hls.m3u8" || path === "/hls") {
     return handleHlsProxy(reqUrl, baseOrigin);
   }
@@ -380,9 +409,10 @@ export async function handleRequest(request) {
   if (streamM) {
     const id = decodeURIComponent(streamM[2]);
     const streams = await resolveStreamsById(id, { probe: false });
+    await seedPlaybackStreams(id,streams,baseOrigin);
     return jsonResponse(
       {
-        streams: streams.map((s) => toStremioStream(s, baseOrigin))
+        streams: streams.map((s) => toStremioStream(s, baseOrigin, id))
       },
       200,
       30
