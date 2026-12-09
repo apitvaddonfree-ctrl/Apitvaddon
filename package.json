@@ -12,7 +12,9 @@
     "node": ">=22.19.0"
   },
   "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
     "express": "^4.21.2",
+    "fast-png": "^8.0.0",
     "fast-xml-parser": "^5.2.5"
   }
 }
