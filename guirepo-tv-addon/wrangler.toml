@@ -1,6 +1,0 @@
-name = "guirepo-tv-addon"
-main = "worker-cloudflare.mjs"
-compatibility_date = "2025-01-01"
-
-[triggers]
-crons = ["*/5 * * * *", "2,12,22,32,42 * * * *"]
