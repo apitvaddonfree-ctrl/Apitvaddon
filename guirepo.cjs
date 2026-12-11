@@ -19,6 +19,7 @@ function mapChannel(channel) {
     source: 'guirepo',
     sourceId: 'guirepo',
     sourceName: 'GuiRepo TV',
+    source_name: 'GuiRepo TV',
     name: String(channel.name || '').slice(0, 200),
     title: String(channel.name || '').slice(0, 200),
     image: String(channel.poster || '').slice(0, 2000),
@@ -30,7 +31,9 @@ function mapChannel(channel) {
     guirepoId: channel.id,
     providers: [...new Set((channel.sources || []).map((item) => item.providerLabel).filter(Boolean))],
     providerSources: channel.sources || [],
-    playbackMode: 'hls-or-external'
+    playbackMode: 'hls-or-external',
+    __guirepo: true,
+    __guirepoId: String(channel.id || '')
   };
 }
 

@@ -47,6 +47,23 @@ function textValue(value) {
   return String(value || '');
 }
 function asArray(value) { return value == null ? [] : Array.isArray(value) ? value : [value]; }
+function safeSlug(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 120);
+}
+function isKnownBlockedPlayerUrl(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return /(?:^|\.)ebtv2?\.(?:lat|cc|cv|my)$/i.test(url.hostname)
+      || /(?:^|\.)playerembcanais\.com$/i.test(url.hostname)
+      || /(?:^|\.)embedcanais(?:detv)?\.(?:xyz|online)$/i.test(url.hostname);
+  } catch { return false; }
+}
+function isDirectMediaUrl(value) {
+  try {
+    const url = new URL(String(value || ''));
+    return /\.(?:m3u8|mpd|mp4)(?:$|[?#])/i.test(url.pathname + url.search);
+  } catch { return false; }
+}
 function xmltvTime(value) {
   const match = String(value || '').trim().match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?$/);
   if (!match) return null;
@@ -64,9 +81,10 @@ function parseEpgXml(xml, sourceId) {
 function mapStaticChannel(channel) {
   let sourceUrl = '';
   try { sourceUrl = safeHttpUrl(channel.url, 'URL do canal').toString(); } catch { /* catálogo ainda pode exibir o canal */ }
-  const errorTxt = String(channel.errorTxt || channel.error_txt || channel.errorTxtUrl || channel.error_txt_url || '').trim();
-  const errorTxtUrl = String(channel.errorTxtUrl || channel.error_txt_url || errorTxt).trim();
-  return { id: String(channel.id || ''), name: String(channel.name || '').slice(0, 200), image: String(channel.image || '').slice(0, 2000), preview: String(channel.preview || '').slice(0, 2000), categories: Array.isArray(channel.categories) ? channel.categories : [], categoryNames: Array.isArray(channel.categoryNames) ? channel.categoryNames.map(String) : [], source: 'embedtv', sourceUrl, ...(errorTxt ? { errorTxt } : {}), ...(errorTxtUrl ? { errorTxtUrl } : {}), ...(channel.captureStatus ? { captureStatus: String(channel.captureStatus) } : {}), playbackMode: 'external-page' };
+  const errorTxt = channel.errorTxt || channel.error_txt || channel.errorTxtUrl || channel.error_txt_url || '';
+  let errorTxtUrl = '';
+  try { errorTxtUrl = safeHttpUrl(errorTxt, 'URL HLS capturada').toString(); } catch { /* captura ausente ou inválida */ }
+  return { id: String(channel.id || ''), name: String(channel.name || '').slice(0, 200), image: String(channel.image || '').slice(0, 2000), preview: String(channel.preview || '').slice(0, 2000), categories: Array.isArray(channel.categories) ? channel.categories : [], categoryNames: Array.isArray(channel.categoryNames) ? channel.categoryNames.map(String) : [], source: 'embedtv', sourceUrl, ...(errorTxtUrl ? { errorTxt: errorTxtUrl, errorTxtUrl } : {}), ...(channel.captureStatus ? { captureStatus: String(channel.captureStatus) } : {}), playbackMode: isDirectMediaUrl(errorTxtUrl) || isDirectMediaUrl(sourceUrl) ? 'hls' : 'external-page', ...(isKnownBlockedPlayerUrl(sourceUrl) ? { sourceStatus: 'blocked-upstream' } : {}) };
 }
 function arrayPayload(payload, keys = ['channels', 'events', 'sports', 'results', 'items']) {
   if (Array.isArray(payload)) return payload;
@@ -143,7 +161,10 @@ function mapEmbedCanaisChannels(payload) {
       categories: [category], categoryNames: [category], categoryName: category,
       image, logo_url: image, source: 'embedcanais', source_name: 'Embed Canais',
       sourceUrl, source_url: sourceUrl, url: sourceUrl, href: sourceUrl,
-      playbackMode: /\.m3u8(?:$|[?#])/i.test(sourceUrl) ? 'hls' : 'external-page'
+      playbackMode: /\.m3u8(?:$|[?#])/i.test(sourceUrl) ? 'hls' : 'external-page',
+      sourceStatus: isKnownBlockedPlayerUrl(sourceUrl) ? 'blocked-upstream' : 'unknown',
+      // Consumidores compatíveis podem tentar o player alternativo do Rei.
+      fallbackUrl: `https://rdcanais.pro/${safeSlug(channel?.slug || channel?.id || name)}`
     };
   }).filter(Boolean);
   const unique = new Map();
@@ -288,7 +309,20 @@ async function getEmbedChannels() {
 
   async function getLiveChannels() {
     return arrayPayload(await cached('channels', () => upstream(liveBase, '/channels')))
-      .map((x) => ({ ...x, source: 'live-tv', playbackMode: x.playbackMode || 'external-page' }));
+      .map((x) => {
+        const slug = safeSlug(x.slug || x.id || x.name);
+        const embeds = Array.isArray(x.embeds) ? x.embeds.map((embed) => {
+          const url = embed?.embed_url || embed?.url || embed?.href || '';
+          return { ...embed, ...(isKnownBlockedPlayerUrl(url) ? { sourceStatus: 'blocked-upstream' } : {}) };
+        }) : [];
+        return {
+          ...x,
+          embeds,
+          source: 'live-tv',
+          playbackMode: x.playbackMode || 'external-page',
+          fallbackUrl: slug ? `https://rdcanais.pro/${slug}` : ''
+        };
+      });
   }
   function channelMatchKey(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -394,11 +428,24 @@ async function getEmbedChannels() {
       if (source === 'embedcanais') items = await getEmbedCanaisChannels();
       if (source === 'guirepo') items = await guirepo.getChannels();
       if (source === 'live') {
-        const [liveResult, embedCanaisResult] = await Promise.allSettled([getLiveChannels(), getEmbedCanaisChannels()]);
+        const [liveResult, embedCanaisResult, guirepoResult] = await Promise.allSettled([getLiveChannels(), getEmbedCanaisChannels(), guirepo.getChannels()]);
         if (liveResult.status === 'rejected') throw liveResult.reason;
         items = liveResult.value;
         if (embedCanaisResult.status === 'fulfilled') items = addEmbedCanaisPlayers(items, embedCanaisResult.value);
         else failedSources.push('embedcanais');
+        if (guirepoResult.status === 'fulfilled') {
+          const byName = new Map(items.map((item) => [String(item.name || item.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ''), item]));
+          for (const gui of guirepoResult.value) {
+            const key = String(gui.name || gui.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+            const existing = byName.get(key);
+            if (!existing) { items.push(gui); continue; }
+            Object.assign(existing, {
+              guirepoId: gui.guirepoId || gui.id,
+              providerSources: gui.providerSources || [],
+              providers: gui.providers || []
+            });
+          }
+        } else failedSources.push('guirepo');
       }
       if (source === 'xtream') {
         const catalog = await xtream.getCatalog({ sourceId: String(req.query.sourceId || '') });
@@ -448,10 +495,50 @@ async function getEmbedChannels() {
   app.get('/api/v1/channels/:id/streams', async (req, res) => {
     try {
       const id = String(req.params.id);
-      if (!id.startsWith('guirepo-')) return res.status(400).json({ error: 'A resolução GuiRepo requer um canal GuiRepo', requestId: req.requestId });
-      const streams = await guirepo.getStreams(id);
-      res.json({ items: streams, streams, total: streams.length, source: 'guirepo' });
-    } catch { res.status(502).json({ error: 'Streams GuiRepo indisponíveis', requestId: req.requestId }); }
+      if (id.startsWith('guirepo-') || id.startsWith('grtv:')) {
+        const streams = await guirepo.getStreams(id);
+        return res.json({ items: streams, streams, total: streams.length, source: 'guirepo' });
+      }
+      const live = await getLiveChannels().catch(() => []);
+      let channel = live.find((item) => String(item.id) === id);
+      let source = 'live-tv';
+      if (channel) {
+        // O catálogo live é a experiência principal. Mesmo quando o cliente
+        // chama esta rota diretamente, anexar aqui os providers GuiRepo pelo
+        // nome evita perder BRFlix, EmbedTV, RedeCanais, TV a Cabo e Rei.
+        const guiChannels = await guirepo.getChannels().catch(() => []);
+        const guiKey = channelMatchKey(channel.name || channel.title || channel.id);
+        const gui = guiChannels.find((item) => channelMatchKey(item.name || item.title || item.id) === guiKey);
+        if (gui) channel = { ...channel, guirepoId: gui.guirepoId || gui.id, providerSources: gui.providerSources || [], providers: gui.providers || [] };
+        const embedCanais = await getEmbedCanaisChannels().catch(() => []);
+        channel = addEmbedCanaisPlayers([channel], embedCanais)[0];
+      }
+      if (!channel) {
+        channel = (await getEmbedChannels()).find((item) => String(item.id) === id);
+        source = 'embedtv';
+      }
+      if (!channel) {
+        channel = (await getEmbedCanaisChannels()).find((item) => String(item.id) === id);
+        source = 'embedcanais';
+      }
+      if (!channel) return res.status(404).json({ error: 'Canal não encontrado', requestId: req.requestId });
+      const streams = [];
+      for (const field of [channel.errorTxtUrl, channel.errorTxt, channel.error_txt_url, channel.error_txt]) {
+        if (!field || !isDirectMediaUrl(field) && !/\/error\.txt(?:$|[?#])/i.test(String(field))) continue;
+        streams.push({ name: channel.source_name || 'EmbedTV', provider: source === 'embedtv' ? 'EmbedTV' : 'APITV', url: String(field), type: 'hls', referer: channel.sourceUrl || '' });
+      }
+      for (const embed of Array.isArray(channel.embeds) ? channel.embeds : []) {
+        const url = typeof embed === 'string' ? embed : embed?.embed_url || embed?.url || embed?.href;
+        if (!url || !isDirectMediaUrl(url) && !/\/error\.txt(?:$|[?#])/i.test(String(url))) continue;
+        streams.push({ name: embed.provider || embed.name || 'Player', provider: embed.provider || embed.name || source, url: String(url), type: 'hls', playbackMode: 'hls' });
+      }
+      if (channel.guirepoId) {
+        const gui = await guirepo.getStreams(String(channel.guirepoId)).catch(() => []);
+        for (const stream of gui) streams.push({ ...stream, provider: stream.source || stream.provider || 'GuiRepo', type: 'hls', playbackMode: 'hls' });
+      }
+      const unique = [...new Map(streams.map((item) => [`${item.url}|${item.provider}`, item])).values()];
+      return res.json({ items: unique, streams: unique, total: unique.length, source, channelId: id });
+    } catch { res.status(502).json({ error: 'Streams de canal indisponíveis', requestId: req.requestId }); }
   });
   app.get('/api/v1/channels/:id', async (req, res) => {
     try {
