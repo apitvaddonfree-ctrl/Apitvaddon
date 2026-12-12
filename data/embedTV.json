@@ -1,9 +1,16 @@
 {
   "source": "https://embedtv.my/api/channels",
-  "updatedAt": "2026-12-11T15:48:22.928Z",
+  "eventsSource": "https://embedtv.my/api/events",
+  "updatedAt": "2026-12-12T16:17:14.473Z",
   "complete": true,
-  "total": 147,
-  "captured": 138,
+  "summary": {
+    "totalChannels": 147,
+    "capturedChannels": 136,
+    "totalEvents": 35,
+    "totalEventStreams": 41,
+    "capturedEventStreams": 15,
+    "totalCaptures": 151
+  },
   "categories": [
     {
       "id": 0,
@@ -56,13 +63,14 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/afazenda",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/afazenda",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/ee6c7faedb826978e23310de163fa893/error.txt",
-      "captureStatus": "captured"
+      "errorTxt": null,
+      "captureStatus": "error",
+      "captureError": "timeout of 20000ms exceeded"
     },
     {
       "id": "afazenda2",
@@ -73,13 +81,14 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/afazenda2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/afazenda2",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/1b11feb4a141384d7d357dc0d1a09851/error.txt",
-      "captureStatus": "captured"
+      "errorTxt": null,
+      "captureStatus": "error",
+      "captureError": "timeout of 20000ms exceeded"
     },
     {
       "id": "afazenda3",
@@ -90,12 +99,12 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/afazenda3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/afazenda3",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/6f1fb09c8720fa430fcd1b5f967c73d6/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/6f1fb09c8720fa430fcd1b5f967c73d6/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -107,12 +116,12 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda4.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/afazenda4",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/afazenda4",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/28f770b439fb5ae75810b1ad80eaee40/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/28f770b439fb5ae75810b1ad80eaee40/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -124,12 +133,12 @@
         8
       ],
       "preview": "https://img.faz-o-eli.online/afazenda5.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/afazenda5",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/afazenda5",
       "categoryNames": [
         "Todos",
         "A Fazenda 18"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/a02e34091ac73b54132baa5b35defb98/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/a02e34091ac73b54132baa5b35defb98/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -141,12 +150,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/ae.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/ae",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/ae",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/90a4948c564a4e25f258c9005056ce60/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/90a4948c564a4e25f258c9005056ce60/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -158,12 +167,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/amc.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/amc",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/amc",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/08b79ba56b24b123b9f059764ee38c72/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/08b79ba56b24b123b9f059764ee38c72/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -175,12 +184,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/axn.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/axn",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/axn",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/306d383dc603f6545500233a4030feb3/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/306d383dc603f6545500233a4030feb3/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -192,12 +201,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/adultswim.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/adultswim",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/adultswim",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/5df75328cd2007b4c86c84845b4835c9/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/5df75328cd2007b4c86c84845b4835c9/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -209,12 +218,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/animalplanet.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/animalplanet",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/animalplanet",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/b2db50971357255c66e5849cbc7a8bf3/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/b2db50971357255c66e5849cbc7a8bf3/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -227,13 +236,13 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/aparecida.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/aparecida",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/aparecida",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/0efc2e13823f299064043558419e2ec2/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0efc2e13823f299064043558419e2ec2/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -246,13 +255,13 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/bandnews.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/bandnews",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/bandnews",
       "categoryNames": [
         "Todos",
         "Noticias",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/a90d9dab3feed2102e680c0c9d2451fb/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/a90d9dab3feed2102e680c0c9d2451fb/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -265,13 +274,13 @@
         5
       ],
       "preview": "https://img.faz-o-eli.online/bandrj.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/bandrj",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/bandrj",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Noticias"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/697dc41d09deb887781d5a48b8e91d9c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/697dc41d09deb887781d5a48b8e91d9c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -284,13 +293,13 @@
         5
       ],
       "preview": "https://img.faz-o-eli.online/bandsp.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/bandsp",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/bandsp",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Noticias"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/edcc737f5ab08a3e092b888461f2bef9/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/edcc737f5ab08a3e092b888461f2bef9/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -304,14 +313,14 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/bandsports.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/bandsports",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/bandsports",
       "categoryNames": [
         "Todos",
         "Esportes",
         "Noticias",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/68b45017dbd396c71b70858f3c87f59b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/68b45017dbd396c71b70858f3c87f59b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -324,13 +333,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/cnnbrasil.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/cnnbrasil",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/cnnbrasil",
       "categoryNames": [
         "Todos",
         "Noticias",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/31419407d202ee5d387ab912ef658e52/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/31419407d202ee5d387ab912ef658e52/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -343,13 +352,13 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/cancaonova.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/cancaonova",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/cancaonova",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/9b44d04df38ce4d163838d7f476a06bf/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/9b44d04df38ce4d163838d7f476a06bf/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -361,12 +370,12 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/cartoonnetwork.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/cartoonnetwork",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/cartoonnetwork",
       "categoryNames": [
         "Todos",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/7326312e06a62c65350c50ad4dabbcf4/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/7326312e06a62c65350c50ad4dabbcf4/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -378,12 +387,12 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/cartoonito.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/cartoonito",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/cartoonito",
       "categoryNames": [
         "Todos",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/562e51c2831afcb73becdbbe7da4ed50/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/562e51c2831afcb73becdbbe7da4ed50/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -395,7 +404,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/caze1.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/caze1",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/caze1",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -412,7 +421,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/caze2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/caze2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/caze2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -429,7 +438,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/caze3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/caze3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/caze3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -446,12 +455,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/cinemax.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/cinemax",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/cinemax",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/7627929c99e250fa3e74e85e5c09dfbe/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/7627929c99e250fa3e74e85e5c09dfbe/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -463,12 +472,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/combate.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/combate",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/combate",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/61c77c11fcf8782d46bdf230250cd83b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/61c77c11fcf8782d46bdf230250cd83b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -481,13 +490,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/cultura.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/cultura",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/cultura",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/5af68e45c598f60f8693d26494401940/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/5af68e45c598f60f8693d26494401940/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -499,12 +508,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoverychannel.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/discoverychannel",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/discoverychannel",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/8fa7feafb5c42f1c8423152a0084ba8a/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/8fa7feafb5c42f1c8423152a0084ba8a/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -516,12 +525,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoveryhh.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/discoveryhh",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/discoveryhh",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e63f8d40ca216c74c4fb0378a37482e7/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e63f8d40ca216c74c4fb0378a37482e7/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -533,12 +542,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoveryid.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/discoveryid",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/discoveryid",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/882901434d45b2fb18445c8b183e225b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/882901434d45b2fb18445c8b183e225b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -550,12 +559,12 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/discoverykids.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/discoverykids",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/discoverykids",
       "categoryNames": [
         "Todos",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/2e24bb52b04acb6e6735eff553fdcd85/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/2e24bb52b04acb6e6735eff553fdcd85/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -568,13 +577,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/discoveryscience.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/discoveryscience",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/discoveryscience",
       "categoryNames": [
         "Todos",
         "Documentarios",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/a12d27857dbdb1bacefd4ed4bceedfa4/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/a12d27857dbdb1bacefd4ed4bceedfa4/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -586,12 +595,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoverytheather.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/discoverytheather",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/discoverytheather",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/d74fe6d695be08b4bffecafe53c46cb9/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/d74fe6d695be08b4bffecafe53c46cb9/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -603,12 +612,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoveryturbo.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/discoveryturbo",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/discoveryturbo",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/bfd97521f5182aca7066b23a7d08c3ef/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/bfd97521f5182aca7066b23a7d08c3ef/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -620,12 +629,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/discoveryworld.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/discoveryworld",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/discoveryworld",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/2f75629475991f77afa6d5560ac9713a/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/2f75629475991f77afa6d5560ac9713a/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -638,13 +647,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/disneyplus1.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/disneyplus1",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/disneyplus1",
       "categoryNames": [
         "Todos",
         "Esportes",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/c94e799fa4f77681fd178a19a6b22abd/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/c94e799fa4f77681fd178a19a6b22abd/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -657,13 +666,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/disneyplus2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/disneyplus2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/disneyplus2",
       "categoryNames": [
         "Todos",
         "Esportes",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/c19b927c40c7ff69802b737859824d20/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/c19b927c40c7ff69802b737859824d20/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -676,13 +685,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/disneyplus3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/disneyplus3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/disneyplus3",
       "categoryNames": [
         "Todos",
         "Esportes",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/28443cf80823c654cb71b3b0ea5336a7/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/28443cf80823c654cb71b3b0ea5336a7/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -694,7 +703,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/espn",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/espn",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -711,7 +720,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/espn2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/espn2",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -728,7 +737,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/espn3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/espn3",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -745,7 +754,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn4.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/espn4",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/espn4",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -762,7 +771,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn5.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/espn5",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/espn5",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -779,7 +788,7 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/espn6.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/espn6",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/espn6",
       "categoryNames": [
         "Todos",
         "Esportes"
@@ -796,12 +805,12 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/foodnetwork.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/foodnetwork",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/foodnetwork",
       "categoryNames": [
         "Todos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/01b5a1d5bdd623c770cbc03eda9e57cb/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/01b5a1d5bdd623c770cbc03eda9e57cb/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -813,12 +822,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/gnt.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/gnt",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/gnt",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e053cc5f53cbfc88fc58c065063c319f/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e053cc5f53cbfc88fc58c065063c319f/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -830,12 +839,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globoam.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globoam",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globoam",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/52edae35c460f79bd9974ea2612368c3/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/52edae35c460f79bd9974ea2612368c3/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -847,12 +856,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globodf.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globodf",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globodf",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/794fd9bd36988924fcde3b92825e5054/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/794fd9bd36988924fcde3b92825e5054/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -864,12 +873,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globoce.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globoce",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globoce",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/b9da731a47899db1a517365a95e00809/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/b9da731a47899db1a517365a95e00809/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -881,12 +890,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globoes.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globoes",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globoes",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/0b5a05c46238b8a8b2eb4a6e8830c6ec/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0b5a05c46238b8a8b2eb4a6e8830c6ec/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -898,12 +907,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globomg.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globomg",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globomg",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/f13bd3aee6a0899c258c13c3b42d0608/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f13bd3aee6a0899c258c13c3b42d0608/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -915,12 +924,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globogo.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globogo",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globogo",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/2355f87f5a8f1ef4e82e7a2137c2ed77/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/2355f87f5a8f1ef4e82e7a2137c2ed77/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -933,13 +942,13 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globonews.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globonews",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globonews",
       "categoryNames": [
         "Todos",
         "Noticias",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e2f57f5c3cdc0f1dfa4e3a3cc1aad846/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e2f57f5c3cdc0f1dfa4e3a3cc1aad846/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -951,12 +960,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globonovelas.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globonovelas",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globonovelas",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/923161550744468a1f9b87fa01c49642/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/923161550744468a1f9b87fa01c49642/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -968,12 +977,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globopb.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globopb",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globopb",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/8aa7cacd88230924feb2e314dde9658d/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/8aa7cacd88230924feb2e314dde9658d/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -985,12 +994,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globope.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globope",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globope",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/240d48a1d9459a42f1354cf9ad78671b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/240d48a1d9459a42f1354cf9ad78671b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1002,12 +1011,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globorj.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globorj",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globorj",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/85e8d6c86fdc433bca04b55abcb8e8e7/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/85e8d6c86fdc433bca04b55abcb8e8e7/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1019,12 +1028,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globors.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globors",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globors",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/10895170f65bb6dd551a8f9909a6728d/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/10895170f65bb6dd551a8f9909a6728d/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1036,12 +1045,12 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/globosp.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/globosp",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/globosp",
       "categoryNames": [
         "Todos",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e5b90a9d7647e25adabe80de72131f86/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e5b90a9d7647e25adabe80de72131f86/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1053,12 +1062,12 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/gloob.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/gloob",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/gloob",
       "categoryNames": [
         "Todos",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/4cf686a1a5d3e62600351f8405c92b87/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/4cf686a1a5d3e62600351f8405c92b87/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1070,12 +1079,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbo.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/hbo",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/hbo",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/576ee0580b01f6c3a8864bb318900a85/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/576ee0580b01f6c3a8864bb318900a85/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1087,12 +1096,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbo2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/hbo2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/hbo2",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/4d0b25fd825653148766ae3e6dc3743b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/4d0b25fd825653148766ae3e6dc3743b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1104,12 +1113,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbofamily.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/hbofamily",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/hbofamily",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/4c913a83693a6eeb8b9139995c4b4264/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/4c913a83693a6eeb8b9139995c4b4264/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1121,12 +1130,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbomundi.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/hbomundi",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/hbomundi",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/1b867e172c110c39d96ee236ff8b44b5/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/1b867e172c110c39d96ee236ff8b44b5/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1138,12 +1147,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hbopop.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/hbopop",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/hbopop",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/beb58f1c653d16eedd17d7cb642e3b68/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/beb58f1c653d16eedd17d7cb642e3b68/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1155,12 +1164,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hboplus.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/hboplus",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/hboplus",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/f12c33ebaf4ae65046a1ffdda8811437/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f12c33ebaf4ae65046a1ffdda8811437/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1172,12 +1181,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/hboxtreme.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/hboxtreme",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/hboxtreme",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/747e41be088ffd715bce8c65fc48e38c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/747e41be088ffd715bce8c65fc48e38c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1190,13 +1199,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/hgtv.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/hgtv",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/hgtv",
       "categoryNames": [
         "Todos",
         "Filmes e Séries",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e5651c1c1ba05284a348f075694b2b98/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e5651c1c1ba05284a348f075694b2b98/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1208,12 +1217,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/history.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/history",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/history",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/5d1c8c31561de757a82c9219b1edf7af/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/5d1c8c31561de757a82c9219b1edf7af/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1225,12 +1234,12 @@
         3
       ],
       "preview": "https://img.faz-o-eli.online/history2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/history2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/history2",
       "categoryNames": [
         "Todos",
         "Documentarios"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/5c0188971813ad4c80f83a719f0d2eac/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/5c0188971813ad4c80f83a719f0d2eac/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1243,13 +1252,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/mtv.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/mtv",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/mtv",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/67ca14e572b2a5f57288e39bc882783f/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/67ca14e572b2a5f57288e39bc882783f/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1261,12 +1270,12 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/masterchef.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/masterchef",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/masterchef",
       "categoryNames": [
         "Todos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/5a4ab022be6b78ace9bff4ce501f667c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/5a4ab022be6b78ace9bff4ce501f667c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1278,12 +1287,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/max1.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/max1",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/max1",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/522a22259e192b77e867da18878b2677/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/522a22259e192b77e867da18878b2677/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1295,12 +1304,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/max2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/max2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/max2",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/3b555c5c3fb7dd9bff86fcfb6c6ac739/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/3b555c5c3fb7dd9bff86fcfb6c6ac739/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1312,12 +1321,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/max3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/max3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/max3",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/2f3e1d465837b55ae6d0fe76f995e912/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/2f3e1d465837b55ae6d0fe76f995e912/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1329,12 +1338,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/megapix.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/megapix",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/megapix",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/c33a8dfa4415c6de6b2683808b06340d/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/c33a8dfa4415c6de6b2683808b06340d/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1347,13 +1356,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/multishow.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/multishow",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/multishow",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/27d865041e301dccc5f39012d66da6e1/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/27d865041e301dccc5f39012d66da6e1/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1365,12 +1374,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/off.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/off",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/off",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/8ff12354498f3731fe4865abd2e2770b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/8ff12354498f3731fe4865abd2e2770b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1382,12 +1391,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/paramountplus.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/paramountplus",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/paramountplus",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/cab2ce6bbe489364b94ed2ab7e486ac6/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/cab2ce6bbe489364b94ed2ab7e486ac6/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1399,12 +1408,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/paramountplus2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/paramountplus2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/paramountplus2",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/1d95266cfd67920b05fbaef02c4deaae/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/1d95266cfd67920b05fbaef02c4deaae/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1415,11 +1424,11 @@
         0
       ],
       "preview": "https://img.faz-o-eli.online/playboy.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/playboy",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/playboy",
       "categoryNames": [
         "Todos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e312e1675bbacead69890d1b2e133855/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e312e1675bbacead69890d1b2e133855/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1431,12 +1440,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/premiere",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/premiere",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/b9a5124dc1cd9a72f1e97ff3547fe5fc/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/b9a5124dc1cd9a72f1e97ff3547fe5fc/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1448,12 +1457,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/premiere2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/premiere2",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/3d75ef6da762791e77da0343b7488c38/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/3d75ef6da762791e77da0343b7488c38/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1465,12 +1474,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/premiere3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/premiere3",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/77e812948dbd5c1429adc0417a58cf34/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/77e812948dbd5c1429adc0417a58cf34/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1482,12 +1491,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere4.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/premiere4",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/premiere4",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/9c4ea7755009d9dc653682ac579c9be4/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/9c4ea7755009d9dc653682ac579c9be4/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1499,12 +1508,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere5.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/premiere5",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/premiere5",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/7c62fcb7580ffea77473244cb8a2f707/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/7c62fcb7580ffea77473244cb8a2f707/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1516,12 +1525,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere6.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/premiere6",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/premiere6",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e95dc6cce1036b13dbf5e7c2b510a8a5/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e95dc6cce1036b13dbf5e7c2b510a8a5/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1533,12 +1542,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere7.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/premiere7",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/premiere7",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/c28ae4fed37aee71d866c80e12426e87/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/c28ae4fed37aee71d866c80e12426e87/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1550,12 +1559,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/premiere8.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/premiere8",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/premiere8",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e44f32eb8116189fcfef03734d40800a/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e44f32eb8116189fcfef03734d40800a/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1567,12 +1576,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/primevideo.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/primevideo",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/primevideo",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/45bc7d44ef0e568c75c3ba252544c9c4/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/45bc7d44ef0e568c75c3ba252544c9c4/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1584,12 +1593,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/primevideo2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/primevideo2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/primevideo2",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/ebd2e0a238ea19f4d3dcfb38fe154f93/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/ebd2e0a238ea19f4d3dcfb38fe154f93/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1601,12 +1610,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/primevideo3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/primevideo3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/primevideo3",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/0e575b1be5652125b365ae07e5660d66/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0e575b1be5652125b365ae07e5660d66/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1618,12 +1627,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/primevideo4.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/primevideo4",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/primevideo4",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/69a94615b235159ed0e2f48a04929503/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/69a94615b235159ed0e2f48a04929503/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1637,14 +1646,14 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/recordmg.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/recordmg",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/recordmg",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Noticias",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/16cf8e025d9ac7ed1c167536ec99c834/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/16cf8e025d9ac7ed1c167536ec99c834/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1658,14 +1667,14 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/recordrj.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/recordrj",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/recordrj",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Noticias",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/501d0415932ad05c6ade898d47383870/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/501d0415932ad05c6ade898d47383870/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1679,14 +1688,14 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/recordsp.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/recordsp",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/recordsp",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Noticias",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/d6df707cb4205199a7c3bd841d47ab46/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/d6df707cb4205199a7c3bd841d47ab46/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1700,14 +1709,14 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/recordgo.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/recordgo",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/recordgo",
       "categoryNames": [
         "Todos",
         "Abertos",
         "Noticias",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/0df66f0412894e2cf48ddce13a4ad15b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0df66f0412894e2cf48ddce13a4ad15b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1720,13 +1729,13 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/redevida.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/redevida",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/redevida",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/3265b841255a6ef4f95ee25891e2f2d4/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/3265b841255a6ef4f95ee25891e2f2d4/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1740,14 +1749,14 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/sbtrj.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sbtrj",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sbtrj",
       "categoryNames": [
         "Todos",
         "Noticias",
         "Abertos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/c68ff40d17c636c94204abf7cc411e6c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/c68ff40d17c636c94204abf7cc411e6c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1761,14 +1770,14 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/sbtsp.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sbtsp",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sbtsp",
       "categoryNames": [
         "Todos",
         "Noticias",
         "Abertos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/f12e42d4569fbca9d600ebcec234b17b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f12e42d4569fbca9d600ebcec234b17b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1779,11 +1788,11 @@
         0
       ],
       "preview": "https://img.faz-o-eli.online/sexyhot.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sexyhot",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sexyhot",
       "categoryNames": [
         "Todos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/1eb8cd31ed7db7e3352384d3912c2e7a/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/1eb8cd31ed7db7e3352384d3912c2e7a/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1795,12 +1804,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/sonychannel.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sonychannel",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sonychannel",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/60ead3f9d488db25e2942464820d432b/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/60ead3f9d488db25e2942464820d432b/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1812,12 +1821,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/space.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/space",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/space",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/90ad9f883f842745c2f608732c88e56e/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/90ad9f883f842745c2f608732c88e56e/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1829,12 +1838,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportynet.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sportynet",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sportynet",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/0e1471ec23b2570782083639e2a73714/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0e1471ec23b2570782083639e2a73714/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1846,12 +1855,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportynetplus1.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sportynetplus1",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sportynetplus1",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/8fe421a696e2639ea2524752e81d9111/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/8fe421a696e2639ea2524752e81d9111/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1863,12 +1872,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportynetplus2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sportynetplus2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sportynetplus2",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/977c0569446b0da2cba11d3aaf70b447/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/977c0569446b0da2cba11d3aaf70b447/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1880,12 +1889,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportynetplus3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sportynetplus3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sportynetplus3",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/3e65c0160eb67ecc7c4f3080161c8a80/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/3e65c0160eb67ecc7c4f3080161c8a80/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1897,12 +1906,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportv.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sportv",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sportv",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/0ad81c47cd1a3290a7e0840caffff3b6/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0ad81c47cd1a3290a7e0840caffff3b6/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1914,12 +1923,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportv2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sportv2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sportv2",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/91b986774c37bc63570ac333673e82db/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/91b986774c37bc63570ac333673e82db/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1931,12 +1940,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportv3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sportv3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sportv3",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/1dff09d1b1258b780ee786aa7be2736f/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/1dff09d1b1258b780ee786aa7be2736f/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1948,12 +1957,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/sportv4.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/sportv4",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/sportv4",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/ca0f548594af039f56a60e52d6d8404c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/ca0f548594af039f56a60e52d6d8404c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1965,12 +1974,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/starchannel.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/starchannel",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/starchannel",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/d8d060fb3df9f30e590eee40bd72750c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/d8d060fb3df9f30e590eee40bd72750c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1982,12 +1991,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/studiouniversal.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/studiouniversal",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/studiouniversal",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/76e2f85ef835fe02fa70d57a67106b7c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/76e2f85ef835fe02fa70d57a67106b7c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -1999,12 +2008,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tcm.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/tcm",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/tcm",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/da93d94aec336b86c655b74b3f9c6e95/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/da93d94aec336b86c655b74b3f9c6e95/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2016,12 +2025,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tlc.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/tlc",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/tlc",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/f4dfe4504e94c1984d95cb91e9748989/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f4dfe4504e94c1984d95cb91e9748989/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2033,12 +2042,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tnt.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/tnt",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/tnt",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/821718d0ed5a938e3704f8145fb02562/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/821718d0ed5a938e3704f8145fb02562/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2050,12 +2059,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tntnovelas.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/tntnovelas",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/tntnovelas",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/59d538890682091fbb0a4bb3573ffba4/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/59d538890682091fbb0a4bb3573ffba4/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2067,12 +2076,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/tntseries.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/tntseries",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/tntseries",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/a6102696f74afb52e8454e775f322f5c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/a6102696f74afb52e8454e775f322f5c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2085,13 +2094,13 @@
         6
       ],
       "preview": "https://img.faz-o-eli.online/tvpaieterno.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/tvpaieterno",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/tvpaieterno",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Abertos"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/2d410e713153bf81e849b1d448f6fff0/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/2d410e713153bf81e849b1d448f6fff0/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2103,12 +2112,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecineaction.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/telecineaction",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/telecineaction",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/01e2ce7627e8c49d6720826f098487d5/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/01e2ce7627e8c49d6720826f098487d5/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2120,12 +2129,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinecult.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/telecinecult",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/telecinecult",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/73e89d2cc5040b9ca96f2936179a40c5/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/73e89d2cc5040b9ca96f2936179a40c5/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2137,12 +2146,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinefun.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/telecinefun",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/telecinefun",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/fb0ded652256a6dce28539a82e16ae4f/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/fb0ded652256a6dce28539a82e16ae4f/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2154,12 +2163,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinepipoca.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/telecinepipoca",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/telecinepipoca",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/36840f78eda5e2bd24a53b8e20534c45/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/36840f78eda5e2bd24a53b8e20534c45/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2171,12 +2180,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinepremium.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/telecinepremium",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/telecinepremium",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/742207ffcfedaa43f72ede2360ec613a/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/742207ffcfedaa43f72ede2360ec613a/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2188,12 +2197,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/telecinetouch.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/telecinetouch",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/telecinetouch",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/ee7a8d363ded1409276f02ae9677b094/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/ee7a8d363ded1409276f02ae9677b094/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2205,12 +2214,12 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/ufcfightpass.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/ufcfightpass",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/ufcfightpass",
       "categoryNames": [
         "Todos",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/0095c8c814f8e33b3243815b51ac1960/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0095c8c814f8e33b3243815b51ac1960/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2222,12 +2231,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/universaltv.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/universaltv",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/universaltv",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/7d607d14bdc59bcdc6bfaa055ec20410/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/7d607d14bdc59bcdc6bfaa055ec20410/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2239,12 +2248,12 @@
         4
       ],
       "preview": "https://img.faz-o-eli.online/warnerchannel.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/warnerchannel",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/warnerchannel",
       "categoryNames": [
         "Todos",
         "Filmes e Séries"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/176ef5a2e7d424c92ebc1da2dac40ff1/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/176ef5a2e7d424c92ebc1da2dac40ff1/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2257,13 +2266,13 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/xsports.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/xsports",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/xsports",
       "categoryNames": [
         "Todos",
         "Esportes",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/f7509abb9e9edb60b950a81c7450fa7e/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f7509abb9e9edb60b950a81c7450fa7e/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2276,13 +2285,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_abola.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_abola",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_abola",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/2515baa11fe47e41305a9baa7814d215/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/2515baa11fe47e41305a9baa7814d215/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2295,13 +2304,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_benficatv.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_benficatv",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_benficatv",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/2a83033c67fb7b5b363fc9b79bddbd2a/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/2a83033c67fb7b5b363fc9b79bddbd2a/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2314,13 +2323,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_canal11.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_canal11",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_canal11",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/597e12c86abbb0a1d194502aa0c9089c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/597e12c86abbb0a1d194502aa0c9089c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2333,13 +2342,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_eleven1.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_eleven1",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_eleven1",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/24b23412032130fd7349c318d6235aac/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/24b23412032130fd7349c318d6235aac/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2352,13 +2361,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_eleven2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_eleven2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_eleven2",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/c5cdc8846e5a2cdb1fde31d6252ee2ed/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/c5cdc8846e5a2cdb1fde31d6252ee2ed/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2371,13 +2380,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_eleven3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_eleven3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_eleven3",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/48c901296b3d9f7372208898982f5c80/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/48c901296b3d9f7372208898982f5c80/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2390,13 +2399,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv1.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_sportv1",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_sportv1",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/028cd8d8b617abc5c7277df046aba44c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/028cd8d8b617abc5c7277df046aba44c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2409,13 +2418,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv2.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_sportv2",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_sportv2",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/26826e44af6529d9a887b359e1ac2572/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/26826e44af6529d9a887b359e1ac2572/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2428,13 +2437,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv3.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_sportv3",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_sportv3",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/09151284b99f035f53ac00102e21613e/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/09151284b99f035f53ac00102e21613e/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2447,13 +2456,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv4.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_sportv4",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_sportv4",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/5a437bd10f6e5cca3d41f07d2942c215/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/5a437bd10f6e5cca3d41f07d2942c215/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2466,13 +2475,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv5.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_sportv5",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_sportv5",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/34ada12e30d8a5e39ca8491428cba3d7/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/34ada12e30d8a5e39ca8491428cba3d7/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2485,13 +2494,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv6.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_sportv6",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_sportv6",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/7b3783edfa31bae8ace16325efe114a7/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/7b3783edfa31bae8ace16325efe114a7/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2504,13 +2513,13 @@
         1
       ],
       "preview": "https://img.faz-o-eli.online/pt_sportv7.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/pt_sportv7",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/pt_sportv7",
       "categoryNames": [
         "Todos",
         "Portugal",
         "Esportes"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/8602e1ab0efa7085d59839cf8764c395/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/8602e1ab0efa7085d59839cf8764c395/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2523,13 +2532,13 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_chaves.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/24h_chaves",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/24h_chaves",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/2a670c222cc118edbd8603b25486a1ab/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/2a670c222cc118edbd8603b25486a1ab/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2542,13 +2551,13 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_dragonball.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/24h_dragonball",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/24h_dragonball",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/742a8d12c0a3ef5b594817ec18504f71/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/742a8d12c0a3ef5b594817ec18504f71/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2560,12 +2569,12 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/24h_friends.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/24h_friends",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/24h_friends",
       "categoryNames": [
         "Todos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/e6761d1dbb7b6189e20ee04bac7ff4c3/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/e6761d1dbb7b6189e20ee04bac7ff4c3/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2578,13 +2587,13 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_naruto.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/24h_naruto",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/24h_naruto",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/09dca9dbbcf21ec9eb7f9dfeaa5f1eb7/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/09dca9dbbcf21ec9eb7f9dfeaa5f1eb7/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2597,13 +2606,13 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_simpsons.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/24h_simpsons",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/24h_simpsons",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/d671840087a5ba4ae2b3c680e355ed6c/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/d671840087a5ba4ae2b3c680e355ed6c/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2615,12 +2624,12 @@
         7
       ],
       "preview": "https://img.faz-o-eli.online/24h_odeiachris.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/24h_odeiachris",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/24h_odeiachris",
       "categoryNames": [
         "Todos",
         "Variedades"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/d1ec15ad300f8d6ab628794388f9dbfe/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/d1ec15ad300f8d6ab628794388f9dbfe/error.txt",
       "captureStatus": "captured"
     },
     {
@@ -2633,14 +2642,1214 @@
         2
       ],
       "preview": "https://img.faz-o-eli.online/24h_picapau.prev.png",
-      "url": "https://4108701c8dec9a6fa5f2fcdc360ac5d7.ebtv3.lat/24h_picapau",
+      "url": "https://47bbc54d36596eb2437ede26b0b99118.ebtv2.lat/24h_picapau",
       "categoryNames": [
         "Todos",
         "Variedades",
         "Infantil"
       ],
-      "errorTxt": "https://ed7e0629f99122d9f38c8033b2b023dd.sv-nl-07-cloudfront-net.lat/stream/290b7499d00602751cff968e500dd312/error.txt",
+      "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/290b7499d00602751cff968e500dd312/error.txt",
       "captureStatus": "captured"
+    }
+  ],
+  "events": [
+    {
+      "id": 4745971,
+      "slug": "stoke-city-x-west-brom",
+      "title": "Stoke City x West Brom",
+      "league": {
+        "name": "2ª Divisão Inglesa",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/1"
+      },
+      "teams": {
+        "home": {
+          "name": "Stoke City",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/7"
+        },
+        "away": {
+          "name": "West Brom",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/5"
+        }
+      },
+      "time_start": "2026-12-12T09:30:00-03:00",
+      "time_end": "2026-12-12T11:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4798830,
+      "slug": "chelsea-f-x-new-london-lionesses-f",
+      "title": "Chelsea (F) x New London Lionesses (F)",
+      "league": {
+        "name": "Campeonato Inglês (F)",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/6216"
+      },
+      "teams": {
+        "home": {
+          "name": "Chelsea (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/27814"
+        },
+        "away": {
+          "name": "New London Lionesses (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/55156"
+        }
+      },
+      "time_start": "2026-12-12T09:45:00-03:00",
+      "time_end": "2026-12-12T11:57:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports",
+          "errorTxt": null,
+          "captureStatus": "error",
+          "captureError": "timeout of 20000ms exceeded"
+        }
+      ],
+      "captureStatus": "error"
+    },
+    {
+      "id": 4750756,
+      "slug": "levante-x-alaves",
+      "title": "Levante x Alavés",
+      "league": {
+        "name": "La Liga",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/11"
+      },
+      "teams": {
+        "home": {
+          "name": "Levante",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/150"
+        },
+        "away": {
+          "name": "Alavés",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/168"
+        }
+      },
+      "time_start": "2026-12-12T10:00:00-03:00",
+      "time_end": "2026-12-12T12:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4732599,
+      "slug": "cagliari-x-venezia",
+      "title": "Cagliari x Venezia",
+      "league": {
+        "name": "Campeonato Italiano",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/17"
+      },
+      "teams": {
+        "home": {
+          "name": "Cagliari",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/243"
+        },
+        "away": {
+          "name": "Venezia",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/308"
+        }
+      },
+      "time_start": "2026-12-12T11:00:00-03:00",
+      "time_end": "2026-12-12T13:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn2"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn2",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4899681,
+      "slug": "ferroviaria-sp-f-x-rb-bragantino-f",
+      "title": "Ferroviária-SP (F) x RB Bragantino (F)",
+      "league": {
+        "name": "Paulista Feminino - Meia-final",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/7762"
+      },
+      "teams": {
+        "home": {
+          "name": "Ferroviária-SP (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/24252"
+        },
+        "away": {
+          "name": "RB Bragantino (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/68936"
+        }
+      },
+      "time_start": "2026-12-12T11:00:00-03:00",
+      "time_end": "2026-12-12T13:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv",
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv2",
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0ad81c47cd1a3290a7e0840caffff3b6/error.txt",
+          "captureStatus": "captured"
+        },
+        {
+          "index": 1,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv2",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/91b986774c37bc63570ac333673e82db/error.txt",
+          "captureStatus": "captured"
+        },
+        {
+          "index": 2,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "partial"
+    },
+    {
+      "id": 4755311,
+      "slug": "1-fc-koln-x-rb-leipzig",
+      "title": "1. FC Köln x RB Leipzig",
+      "league": {
+        "name": "Bundesliga",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/25"
+      },
+      "teams": {
+        "home": {
+          "name": "1. FC Köln",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/350"
+        },
+        "away": {
+          "name": "RB Leipzig",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/7171"
+        }
+      },
+      "time_start": "2026-12-12T11:30:00-03:00",
+      "time_end": "2026-12-12T13:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv",
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv4"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0ad81c47cd1a3290a7e0840caffff3b6/error.txt",
+          "captureStatus": "captured"
+        },
+        {
+          "index": 1,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv4",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/ca0f548594af039f56a60e52d6d8404c/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4755317,
+      "slug": "borussia-dortmund-x-fc-augsburg",
+      "title": "Borussia Dortmund x FC Augsburg",
+      "league": {
+        "name": "Bundesliga",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/25"
+      },
+      "teams": {
+        "home": {
+          "name": "Borussia Dortmund",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/341"
+        },
+        "away": {
+          "name": "FC Augsburg",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/358"
+        }
+      },
+      "time_start": "2026-12-12T11:30:00-03:00",
+      "time_end": "2026-12-12T13:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f7509abb9e9edb60b950a81c7450fa7e/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4741954,
+      "slug": "liverpool-x-leeds-united",
+      "title": "Liverpool x Leeds United",
+      "league": {
+        "name": "Premier League",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/7"
+      },
+      "teams": {
+        "home": {
+          "name": "Liverpool",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/108"
+        },
+        "away": {
+          "name": "Leeds United",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/36"
+        }
+      },
+      "time_start": "2026-12-12T12:00:00-03:00",
+      "time_end": "2026-12-12T14:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4741955,
+      "slug": "ipswich-x-newcastle-united",
+      "title": "Ipswich x Newcastle United",
+      "league": {
+        "name": "Premier League",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/7"
+      },
+      "teams": {
+        "home": {
+          "name": "Ipswich",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/9"
+        },
+        "away": {
+          "name": "Newcastle United",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/116"
+        }
+      },
+      "time_start": "2026-12-12T12:00:00-03:00",
+      "time_end": "2026-12-12T14:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4741957,
+      "slug": "fulham-x-brentford",
+      "title": "Fulham x Brentford",
+      "league": {
+        "name": "Premier League",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/7"
+      },
+      "teams": {
+        "home": {
+          "name": "Fulham",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/120"
+        },
+        "away": {
+          "name": "Brentford",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/63"
+        }
+      },
+      "time_start": "2026-12-12T12:00:00-03:00",
+      "time_end": "2026-12-12T14:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn4"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn4",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4745970,
+      "slug": "west-ham-united-x-bristol-city",
+      "title": "West Ham United x Bristol City",
+      "league": {
+        "name": "2ª Divisão Inglesa",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/1"
+      },
+      "teams": {
+        "home": {
+          "name": "West Ham United",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/113"
+        },
+        "away": {
+          "name": "Bristol City",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/6"
+        }
+      },
+      "time_start": "2026-12-12T12:00:00-03:00",
+      "time_end": "2026-12-12T14:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4750751,
+      "slug": "villarreal-x-rayo-vallecano",
+      "title": "Villarreal x Rayo Vallecano",
+      "league": {
+        "name": "La Liga",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/11"
+      },
+      "teams": {
+        "home": {
+          "name": "Villarreal",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/133"
+        },
+        "away": {
+          "name": "Rayo Vallecano",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/174"
+        }
+      },
+      "time_start": "2026-12-12T12:15:00-03:00",
+      "time_end": "2026-12-12T14:27:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4763722,
+      "slug": "eyupspor-x-galatasaray",
+      "title": "Eyupspor x Galatasaray",
+      "league": {
+        "name": "Campeonato Turco",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/78"
+      },
+      "teams": {
+        "home": {
+          "name": "Eyupspor",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/6174"
+        },
+        "away": {
+          "name": "Galatasaray",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/945"
+        }
+      },
+      "time_start": "2026-12-12T13:00:00-03:00",
+      "time_end": "2026-12-12T15:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn3"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn3",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4735175,
+      "slug": "psg-x-paris-fc",
+      "title": "PSG x Paris FC",
+      "league": {
+        "name": "Ligue 1",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/35"
+      },
+      "teams": {
+        "home": {
+          "name": "PSG",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/480"
+        },
+        "away": {
+          "name": "Paris FC",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/6075"
+        }
+      },
+      "time_start": "2026-12-12T13:15:00-03:00",
+      "time_end": "2026-12-12T15:27:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        },
+        {
+          "index": 1,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f7509abb9e9edb60b950a81c7450fa7e/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "partial"
+    },
+    {
+      "id": 4732594,
+      "slug": "lecce-x-sassuolo",
+      "title": "Lecce x Sassuolo",
+      "league": {
+        "name": "Campeonato Italiano",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/17"
+      },
+      "teams": {
+        "home": {
+          "name": "Lecce",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/246"
+        },
+        "away": {
+          "name": "Sassuolo",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/266"
+        }
+      },
+      "time_start": "2026-12-12T14:00:00-03:00",
+      "time_end": "2026-12-12T16:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn4"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn4",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4907258,
+      "slug": "south-carolina-state-x-prairie-view-am",
+      "title": "South Carolina State x Prairie View A&M",
+      "league": {
+        "name": "NCAAF (FBS)",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/382"
+      },
+      "teams": {
+        "home": {
+          "name": "South Carolina State",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/14474"
+        },
+        "away": {
+          "name": "Prairie View A&M",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/14467"
+        }
+      },
+      "time_start": "2026-12-12T14:00:00-03:00",
+      "time_end": "2026-12-12T16:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn2"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn2",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4741953,
+      "slug": "manchester-city-x-chelsea",
+      "title": "Manchester City x Chelsea",
+      "league": {
+        "name": "Premier League",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/7"
+      },
+      "teams": {
+        "home": {
+          "name": "Manchester City",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/110"
+        },
+        "away": {
+          "name": "Chelsea",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/106"
+        }
+      },
+      "time_start": "2026-12-12T14:30:00-03:00",
+      "time_end": "2026-12-12T16:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4750755,
+      "slug": "malaga-fc-x-fc-barcelona",
+      "title": "Málaga FC x FC Barcelona",
+      "league": {
+        "name": "La Liga",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/11"
+      },
+      "teams": {
+        "home": {
+          "name": "Málaga FC",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/152"
+        },
+        "away": {
+          "name": "FC Barcelona",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/132"
+        }
+      },
+      "time_start": "2026-12-12T14:30:00-03:00",
+      "time_end": "2026-12-12T16:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4789405,
+      "slug": "al-nassr-x-al-shabab",
+      "title": "Al-Nassr x Al-Shabab",
+      "league": {
+        "name": "Campeonato Saudita",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/649"
+      },
+      "teams": {
+        "home": {
+          "name": "Al-Nassr",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/7549"
+        },
+        "away": {
+          "name": "Al-Shabab",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/8945"
+        }
+      },
+      "time_start": "2026-12-12T14:30:00-03:00",
+      "time_end": "2026-12-12T16:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/bandrj",
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv3"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/bandrj",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/697dc41d09deb887781d5a48b8e91d9c/error.txt",
+          "captureStatus": "captured"
+        },
+        {
+          "index": 1,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv3",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/1dff09d1b1258b780ee786aa7be2736f/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4849347,
+      "slug": "sao-jose-x-flamengo",
+      "title": "São José x Flamengo",
+      "league": {
+        "name": "NBB",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/5787"
+      },
+      "teams": {
+        "home": {
+          "name": "São José",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/15644"
+        },
+        "away": {
+          "name": "Flamengo",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/15634"
+        }
+      },
+      "time_start": "2026-12-12T16:00:00-03:00",
+      "time_end": "2026-12-12T18:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports",
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f7509abb9e9edb60b950a81c7450fa7e/error.txt",
+          "captureStatus": "captured"
+        },
+        {
+          "index": 1,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/xsports",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/f7509abb9e9edb60b950a81c7450fa7e/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4919164,
+      "slug": "eczacbas-f-x-sesi-bauru-f",
+      "title": "Eczacıbaşı (F) x Sesi Bauru (F)",
+      "league": {
+        "name": "Mundial de Clubes (F) - Meia-final",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/7183"
+      },
+      "teams": {
+        "home": {
+          "name": "Eczacıbaşı (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/15711"
+        },
+        "away": {
+          "name": "Sesi Bauru (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/16084"
+        }
+      },
+      "time_start": "2026-12-12T16:00:00-03:00",
+      "time_end": "2026-12-12T18:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv2"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv2",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/91b986774c37bc63570ac333673e82db/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4732598,
+      "slug": "como-x-bologna",
+      "title": "Como x Bologna",
+      "league": {
+        "name": "Campeonato Italiano",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/17"
+      },
+      "teams": {
+        "home": {
+          "name": "Como",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/6117"
+        },
+        "away": {
+          "name": "Bologna",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/245"
+        }
+      },
+      "time_start": "2026-12-12T16:45:00-03:00",
+      "time_end": "2026-12-12T18:57:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4735176,
+      "slug": "ogc-nice-x-lens",
+      "title": "OGC Nice x Lens",
+      "league": {
+        "name": "Ligue 1",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/35"
+      },
+      "teams": {
+        "home": {
+          "name": "OGC Nice",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/470"
+        },
+        "away": {
+          "name": "Lens",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/481"
+        }
+      },
+      "time_start": "2026-12-12T16:45:00-03:00",
+      "time_end": "2026-12-12T18:57:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4735178,
+      "slug": "le-havre-x-le-mans",
+      "title": "Le Havre x Le Mans",
+      "league": {
+        "name": "Ligue 1",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/35"
+      },
+      "teams": {
+        "home": {
+          "name": "Le Havre",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/485"
+        },
+        "away": {
+          "name": "Le Mans",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/468"
+        }
+      },
+      "time_start": "2026-12-12T16:45:00-03:00",
+      "time_end": "2026-12-12T18:57:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4735179,
+      "slug": "brest-x-troyes",
+      "title": "Brest x Troyes",
+      "league": {
+        "name": "Ligue 1",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/35"
+      },
+      "teams": {
+        "home": {
+          "name": "Brest",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/534"
+        },
+        "away": {
+          "name": "Troyes",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/488"
+        }
+      },
+      "time_start": "2026-12-12T16:45:00-03:00",
+      "time_end": "2026-12-12T18:57:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4735181,
+      "slug": "angers-x-strasbourg",
+      "title": "Angers x Strasbourg",
+      "league": {
+        "name": "Ligue 1",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/35"
+      },
+      "teams": {
+        "home": {
+          "name": "Angers",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/493"
+        },
+        "away": {
+          "name": "Strasbourg",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/479"
+        }
+      },
+      "time_start": "2026-12-12T16:45:00-03:00",
+      "time_end": "2026-12-12T18:57:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4750760,
+      "slug": "real-betis-x-racing-santander",
+      "title": "Real Betis x Racing Santander",
+      "league": {
+        "name": "La Liga",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/11"
+      },
+      "teams": {
+        "home": {
+          "name": "Real Betis",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/146"
+        },
+        "away": {
+          "name": "Racing Santander",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/137"
+        }
+      },
+      "time_start": "2026-12-12T17:00:00-03:00",
+      "time_end": "2026-12-12T19:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/caze1",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4757226,
+      "slug": "gil-vicente-fc-x-sporting-cp",
+      "title": "Gil Vicente FC x Sporting CP",
+      "league": {
+        "name": "Primeira Liga",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/73"
+      },
+      "teams": {
+        "home": {
+          "name": "Gil Vicente FC",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/905"
+        },
+        "away": {
+          "name": "Sporting CP",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/890"
+        }
+      },
+      "time_start": "2026-12-12T17:30:00-03:00",
+      "time_end": "2026-12-12T19:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn4"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn4",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4863036,
+      "slug": "guarulhos-x-viapolvolei-sao-jose",
+      "title": "Guarulhos x Viapol/Vôlei São José",
+      "league": {
+        "name": "Superliga Masculina",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/5710"
+      },
+      "teams": {
+        "home": {
+          "name": "Guarulhos",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/50145"
+        },
+        "away": {
+          "name": "Viapol/Vôlei São José",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/23132"
+        }
+      },
+      "time_start": "2026-12-12T18:30:00-03:00",
+      "time_end": "2026-12-12T20:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0ad81c47cd1a3290a7e0840caffff3b6/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4812527,
+      "slug": "memphis-grizzlies-x-milwaukee-bucks",
+      "title": "Memphis Grizzlies x Milwaukee Bucks",
+      "league": {
+        "name": "NBA",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/103"
+      },
+      "teams": {
+        "home": {
+          "name": "Memphis Grizzlies",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/1327"
+        },
+        "away": {
+          "name": "Milwaukee Bucks",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/1312"
+        }
+      },
+      "time_start": "2026-12-12T19:00:00-03:00",
+      "time_end": "2026-12-12T21:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn2"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn2",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4907616,
+      "slug": "rosario-central-x-river-plate",
+      "title": "Rosario Central x River Plate",
+      "league": {
+        "name": "Campeonato Argentino - Final",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/72"
+      },
+      "teams": {
+        "home": {
+          "name": "Rosario Central",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/875"
+        },
+        "away": {
+          "name": "River Plate",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/868"
+        }
+      },
+      "time_start": "2026-12-12T19:00:00-03:00",
+      "time_end": "2026-12-12T21:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
+    },
+    {
+      "id": 4919165,
+      "slug": "vakfbank-f-x-osasco-f",
+      "title": "VakıfBank (F) x Osasco (F)",
+      "league": {
+        "name": "Mundial de Clubes (F) - Meia-final",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/7183"
+      },
+      "teams": {
+        "home": {
+          "name": "VakıfBank (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/15707"
+        },
+        "away": {
+          "name": "Osasco (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/23048"
+        }
+      },
+      "time_start": "2026-12-12T20:00:00-03:00",
+      "time_end": "2026-12-12T22:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv2"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv2",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/91b986774c37bc63570ac333673e82db/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4907552,
+      "slug": "new-england-revolution-x-charlotte-fc",
+      "title": "New England Revolution x Charlotte FC",
+      "league": {
+        "name": "MLS - Finais de Conferência",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/104"
+      },
+      "teams": {
+        "home": {
+          "name": "New England Revolution",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/1337"
+        },
+        "away": {
+          "name": "Charlotte FC",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/69188"
+        }
+      },
+      "time_start": "2026-12-12T20:30:00-03:00",
+      "time_end": "2026-12-12T22:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/tnt"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/tnt",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/821718d0ed5a938e3704f8145fb02562/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4857465,
+      "slug": "pinheiros-f-x-gerdau-minas-f",
+      "title": "Pinheiros (F) x Gerdau Minas (F)",
+      "league": {
+        "name": "Superliga Feminina",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/5711"
+      },
+      "teams": {
+        "home": {
+          "name": "Pinheiros (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/16074"
+        },
+        "away": {
+          "name": "Gerdau Minas (F)",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/16086"
+        }
+      },
+      "time_start": "2026-12-12T21:00:00-03:00",
+      "time_end": "2026-12-12T23:12:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/sportv",
+          "errorTxt": "https://9ebf0b4052748b425384ed021a143203.sv-nl-07-cloudfront-net.lat/stream/0ad81c47cd1a3290a7e0840caffff3b6/error.txt",
+          "captureStatus": "captured"
+        }
+      ],
+      "captureStatus": "captured"
+    },
+    {
+      "id": 4812531,
+      "slug": "miami-heat-x-new-york-knicks",
+      "title": "Miami Heat x New York Knicks",
+      "league": {
+        "name": "NBA",
+        "image": "https://imagecache.365scores.com/image/upload/f_png,w_24,h_24,c_limit,q_auto:eco,dpr_2,d_Countries:Round:54.png/v19/Competitions/103"
+      },
+      "teams": {
+        "home": {
+          "name": "Miami Heat",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/1314"
+        },
+        "away": {
+          "name": "New York Knicks",
+          "image": "https://imagecache.365scores.com/image/upload/f_png,w_34,h_34,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/1313"
+        }
+      },
+      "time_start": "2026-12-12T22:30:00-03:00",
+      "time_end": "2026-12-13T00:42:00-03:00",
+      "players": [
+        "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn2"
+      ],
+      "streams": [
+        {
+          "index": 0,
+          "url": "https://0bd96d5213e5af35cf8c7abb3cf2827d.ebtv2.lat/espn2",
+          "errorTxt": null,
+          "captureStatus": "not_found"
+        }
+      ],
+      "captureStatus": "not_found"
     }
   ]
 }
