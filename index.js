@@ -12,6 +12,7 @@ const CONFIG_DIR = path.join(__dirname, 'config');
 const APP_CONFIG_FILE = path.join(CONFIG_DIR, 'app-config.json');
 const EPG_CONFIG_FILE = path.join(CONFIG_DIR, 'epg.json');
 const CHANNELS_DEFAULT = path.join(__dirname, 'data', 'embedTV.json');
+const EVENTS_DEFAULT = path.join(__dirname, 'data', 'embedTV-events.json');
 const EMBED_CANAIS_HOME_DEFAULT = 'https://embedcanais.online/';
 const EMBED_CANAIS_FALLBACK_FILE = path.join(__dirname, 'data', 'embedCanais.json');
 const XML_PARSER = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_', textNodeName: '#text', parseTagValue: false, trimValues: true });
@@ -32,6 +33,20 @@ function resolveChannelsFile(config, explicit) {
     if (relative && !relative.startsWith('..') && !path.isAbsolute(relative) && fs.existsSync(candidate)) return candidate;
   }
   return CHANNELS_DEFAULT;
+}
+function resolveEventsFile(config) {
+  const configured = String(config.EMBEDTV_EVENTS_FALLBACK_FILE || '').trim();
+  if (configured) {
+    const candidate = path.resolve(__dirname, configured);
+    const relative = path.relative(__dirname, candidate);
+    if (relative && !relative.startsWith('..') && !path.isAbsolute(relative) && fs.existsSync(candidate)) return candidate;
+  }
+  return EVENTS_DEFAULT;
+}
+function readEventData(filename = EVENTS_DEFAULT) {
+  const parsed = readJson(filename);
+  if (!Array.isArray(parsed.events)) throw new Error('O fallback de eventos precisa conter events[].');
+  return parsed;
 }
 function loadEpgSources(file = EPG_CONFIG_FILE) {
   const sources = readJson(file);
@@ -175,6 +190,7 @@ function mapEmbedCanaisChannels(payload) {
 function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FILE, epgConfigFile = EPG_CONFIG_FILE, channelsFile = null, embedCanaisFallbackFile = EMBED_CANAIS_FALLBACK_FILE, xtreamSources = null, logger = console } = {}) {
   const config = readAppConfig(appConfigFile);
   const localChannelsFile = resolveChannelsFile(config, channelsFile);
+  const localEventsFile = resolveEventsFile(config);
   const channelData = readChannelData(localChannelsFile);
   const staticChannels = channelData.channels.map(mapStaticChannel).filter((c) => c.id);
   const staticCategories = Array.isArray(channelData.categories) ? channelData.categories : [];
@@ -232,6 +248,11 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
     } catch (error) {
       if (pathname === '/api/channels') {
         const fallback = readChannelData(localChannelsFile);
+        if (cacheMs > 0) embedCache.set(pathname, { value: fallback, expires: Date.now() + cacheMs });
+        return fallback;
+      }
+      if (pathname === '/api/events') {
+        const fallback = readEventData(localEventsFile);
         if (cacheMs > 0) embedCache.set(pathname, { value: fallback, expires: Date.now() + cacheMs });
         return fallback;
       }
@@ -569,26 +590,57 @@ async function getEmbedChannels() {
       const items = [];
       const failedSources = [];
       if (source === 'all' || source === 'live') {
-        try { items.push(...arrayPayload(await cached('sports', () => upstream(liveBase, '/sports')), ['sports', 'events', 'items']).map((item) => ({ ...item, source: item.source || 'live-tv' }))); }
+        try {
+          const raw = arrayPayload(await cached('sports', () => upstream(liveBase, '/sports')), ['data', 'sports', 'events', 'items']);
+          const seen = new Set();
+          for (const item of raw) {
+            const title = String(item?.title || item?.name || item?.id || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            const start = String(item?.start_timestamp || item?.start_time || item?.starts_at || '').slice(0, 32);
+            const key = `${String(item?.id || '')}|${title}|${start}`;
+            if (!title || seen.has(key)) continue;
+            seen.add(key);
+            items.push({ ...item, source: 'live-tv', source_name: item.source_name || 'Rei dos Canais' });
+          }
+        }
         catch { failedSources.push('live-tv'); }
       }
-      if (source === 'all' || source === 'guirepo') {
+      // /sports é o catálogo de eventos ao vivo do Rei dos Canais. O GuiRepo
+      // permanece disponível somente em /api/v1/guirepo/events, para não criar
+      // uma segunda cópia do mesmo jogo no catálogo principal.
+      if (source === 'guirepo') {
         try { items.push(...await guirepo.getEvents()); }
         catch { failedSources.push('guirepo'); }
       }
-      res.json({ items, total: items.length, failedSources, partial: failedSources.length > 0 });
+      res.json({ items, total: items.length, failedSources, partial: failedSources.length > 0, source: source === 'guirepo' ? 'guirepo' : 'Rei dos Canais' });
     } catch { res.status(502).json({ error: 'Eventos esportivos indisponíveis' }); }
   });
   app.get('/api/v1/guirepo/events', async (_req, res) => { try { const items = await guirepo.getEvents(); res.json({ items, total: items.length, source: 'guirepo' }); } catch { res.status(502).json({ error: 'Eventos GuiRepo indisponíveis' }); } });
   app.get('/api/v1/sports/:id/streams', async (req, res) => {
     try {
       const id = String(req.params.id);
-      if (!id.startsWith('guirepo-')) return res.status(400).json({ error: 'A resolução GuiRepo requer um evento GuiRepo', requestId: req.requestId });
-      const streams = await guirepo.getStreams(id);
-      res.json({ items: streams, streams, total: streams.length, source: 'guirepo' });
+      if (id.startsWith('guirepo-')) {
+        const streams = await guirepo.getStreams(id);
+        return res.json({ items: streams, streams, total: streams.length, source: 'guirepo' });
+      }
+      const direct = [];
+      const valid = (value) => /^https?:\/\//i.test(String(value || '')) && /\.(?:m3u8|mpd|mp4)(?:$|[?#])/i.test(String(value)) || /(?:error\.txt|__index\.txt)(?:$|[?#])/i.test(String(value || ''));
+      try {
+        const item = await upstream(liveBase, `/sports/${encodeURIComponent(id)}`);
+        for (const embed of arrayPayload(item, ['embeds', 'streams', 'players', 'data'])) {
+          for (const key of ['url', 'stream_url', 'hls_url', 'm3u8', 'playback_url']) if (valid(embed?.[key])) direct.push({ url: embed[key], label: embed.label || embed.provider || 'Rei dos Canais', source: 'Rei dos Canais', type: 'hls' });
+        }
+      } catch { /* usa o snapshot abaixo */ }
+      const fallback = readEventData(localEventsFile).events.find((event) => String(event.id) === id || String(event.slug) === id);
+      if (fallback) {
+        const values = [];
+        for (const value of [fallback.errorTxt, ...(fallback.players || []), ...(fallback.streams || []).flatMap((stream) => [stream.errorTxt, stream.hlsUrl, stream.hls_url, stream.stream_url])]) if (valid(value)) values.push(value);
+        for (const url of values) direct.push({ url, label: 'EmbedTV (fallback)', source: 'EmbedTV', type: 'hls' });
+      }
+      const unique = [...new Map(direct.map((stream) => [stream.url, stream])).values()];
+      return res.json({ items: unique, streams: unique, total: unique.length, source: unique.length ? 'Rei dos Canais' : 'EmbedTV fallback' });
     } catch { res.status(502).json({ error: 'Streams do evento GuiRepo indisponíveis', requestId: req.requestId }); }
   });
-  app.get('/api/v1/embedtv/events', async (_req, res) => { try { res.json({ items: arrayPayload(await embed('/api/events'), ['events', 'items', 'data']) }); } catch { res.status(502).json({ error: 'Eventos EmbedTV indisponíveis' }); } });
+  app.get('/api/v1/embedtv/events', async (_req, res) => { try { res.json({ items: arrayPayload(await embed('/api/events'), ['events', 'items', 'data']), source: 'EmbedTV API/fallback' }); } catch { res.status(502).json({ error: 'Eventos EmbedTV indisponíveis' }); } });
   app.get('/api/v1/embedtv/epg', async (_req, res) => { try { res.json({ items: arrayPayload(await embed('/api/epg_all'), ['channels', 'data', 'items']) }); } catch { res.status(502).json({ error: 'EPG EmbedTV indisponível' }); } });
   app.get('/api/v1/epg', async (req, res) => { try { const epg = await loadEpg(String(req.query.refresh || '') === '1'); const id = String(req.query.channelId || ''); res.json({ ...epg, channels: id ? epg.channels.filter((x) => x.id === id) : epg.channels, programmes: id ? epg.programmes.filter((x) => x.channel === id) : epg.programmes }); } catch { res.status(502).json({ error: 'Não foi possível carregar o EPG', channels: [], programmes: [] }); } });
   app.get('/api/v1/live-tv/health', async (_req, res) => {
