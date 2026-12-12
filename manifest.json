@@ -1,0 +1,423 @@
+{
+  "id": "Iracemaflix",
+  "version": "1.2.0",
+  "name": "Iracemaflix",
+  "description": "Filmes, séries, canais de TV, eventos ao vivo, doramas, novelas, animes e muito mais. Conteúdos dublados em PT-BR e legendados.",
+  "logo": "https://files.catbox.moe/628bx9.png",
+  "resources": [
+    "catalog",
+    "meta",
+    "stream"
+  ],
+  "types": [
+    "movie",
+    "series",
+    "tv"
+  ],
+  "idPrefixes": [
+    "m3u-",
+    "m3u-series-",
+    "xtream-",
+    "tt",
+    "iracematv_channel_",
+    "iracematv_event_",
+    "iracematv_embedtv_channel_",
+    "iracematv_embedtv_event_",
+    "iracematv_guirepo_channel_",
+    "iracematv_guirepo_event_"
+  ],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "m3u-movies",
+      "name": "Iracemaflix • Filmes",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Filmes | Lancamentos",
+            "Filmes | Legendados",
+            "Filmes | 4K",
+            "Filmes | Cinema",
+            "Filmes | Acao",
+            "Filmes | Animacao",
+            "Filmes | Aventura",
+            "Filmes | Comedia",
+            "Filmes | Crime",
+            "Filmes | Drama",
+            "Filmes | Família",
+            "Filmes | Fantasia",
+            "Filmes | Faroeste",
+            "Filmes | Ficcao",
+            "Filmes | Guerra",
+            "Filmes | Infantis",
+            "Filmes | Nacionais",
+            "Filmes | Natalino",
+            "Filmes | Religiosos",
+            "Filmes | Romance",
+            "Filmes | Suspense",
+            "Filmes | Terror",
+            "Filmes | Oscar 2024",
+            "Filmes | Oscar 2025",
+            "Filmes | Dublagem Nao Oficial",
+            "Documentarios",
+            "Stand Up Comedy",
+            "Shows",
+            "nacional",
+            "Esportes",
+            "Reels Shorts"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "m3u-series",
+      "name": "Iracemaflix • Séries",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Series | Netflix",
+            "Series | Legendadas",
+            "Series | Amazon Prime Video",
+            "Series | Dorama",
+            "Series | Max",
+            "Series | Disney Plus",
+            "Series | Globoplay",
+            "Series | Discovery Plus",
+            "Series | Apple TV Plus",
+            "Series | Crunchyroll",
+            "Series | Brasil Paralelo",
+            "Series | Claro video",
+            "Series | DirecTV",
+            "Series | Funimation Now",
+            "Series | Lionsgate",
+            "Series | Paramount",
+            "Series | Play Plus",
+            "Series | PlutoTV",
+            "Series | AMC Plus",
+            "Series | SBT",
+            "Series | Turcas",
+            "Series | Univer",
+            "Novelas",
+            "Series | Star Plus",
+            "Series | Outras Produtoras",
+            "Programas de TV",
+            "Cursos"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "m3u-tv",
+      "name": "Iracemaflix • TV ao vivo",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Canais | Variedades",
+            "Canais | Filmes e Séries",
+            "Canais | HBO",
+            "Canais | Telecine",
+            "Canais | Globos Sudeste",
+            "Canais | Abertos",
+            "Canais | RecordTV",
+            "Canais | Apple TV +",
+            "Canais | Campeonatos Estaduais",
+            "Canais | Globos Sul",
+            "Canais | Globos Nordeste",
+            "Canais | Globos Centro Oeste",
+            "Canais | Globos Norte",
+            "Canais | Esportes",
+            "Canais | Paramount +",
+            "Canais | Premiere",
+            "Canais | Prime Video",
+            "Canais | Disney +",
+            "Canais | DAZN",
+            "Canais | SporTV",
+            "Canais | ESPN",
+            "Canais | PPV",
+            "Canais | Max",
+            "Canais | Documentários",
+            "Canais | Infantis",
+            "Canais | Liga Futsal",
+            "Canais | NBA",
+            "Canais | Notícias",
+            "Canais | Religiosos",
+            "Canais | Legendados",
+            "Canais | 4K [FHDR]",
+            "Canais | 24 Horas",
+            "Canais | [24H] YouTube",
+            "Canais | [24H] Series",
+            "Canais | [24H] Pegadinhas",
+            "Canais | [24H] Outros",
+            "Canais | [24H] Músicas",
+            "Canais | [24H] Desenhos",
+            "Canais | [24H] Animes",
+            "Canais | Reality Shows"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "iracematv",
+      "name": "IracemaTV • Canais",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Canais Abertos",
+            "Documentários",
+            "Entretenimento",
+            "Esportes",
+            "Filmes e Séries",
+            "Infantil",
+            "Notícias"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "iracematv_events",
+      "name": "IracemaTV • Eventos ao Vivo",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Futebol",
+            "Basquete",
+            "Beisebol",
+            "Hóquei",
+            "Vôlei",
+            "Rugby",
+            "MMA",
+            "Golfe",
+            "Outros"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "iracematv_upcoming",
+      "name": "IracemaTV • Próximos Eventos",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Futebol",
+            "Basquete",
+            "Beisebol",
+            "Hóquei",
+            "Vôlei",
+            "Rugby",
+            "MMA",
+            "Golfe",
+            "Outros"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "iracematv_all_events",
+      "name": "IracemaTV • Todos os Eventos",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Futebol",
+            "Basquete",
+            "Beisebol",
+            "Hóquei",
+            "Vôlei",
+            "Rugby",
+            "MMA",
+            "Golfe",
+            "Outros"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "iracematv_embedtv",
+      "name": "IracemaTV • TV",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        },
+        {
+          "name": "genre",
+          "isRequired": false,
+          "options": [
+            "Esportes",
+            "Infantil",
+            "Documentarios",
+            "Filmes e Séries",
+            "Noticias",
+            "Abertos",
+            "Variedades",
+            "Portugal",
+            "A Fazenda 18",
+            "Canais 24h"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "iracematv_agenda",
+      "name": "IracemaTV • Agenda esportiva",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "tv",
+      "id": "iracematv_guirepo_events",
+      "name": "IracemaTV • Jogos ao Vivo",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "iracema-ranking-movie-imdb",
+      "name": "Filmes • Mais bem avaliados",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "iracema-ranking-movie-popular",
+      "name": "Filmes • Populares",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "iracema-ranking-movie-trending-day",
+      "name": "Filmes • Em alta hoje",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "movie",
+      "id": "iracema-ranking-movie-trending-week",
+      "name": "Filmes • Em alta na semana",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "iracema-ranking-series-imdb",
+      "name": "Séries • Mais bem avaliados",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "iracema-ranking-series-popular",
+      "name": "Séries • Populares",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "iracema-ranking-series-trending-day",
+      "name": "Séries • Em alta hoje",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    },
+    {
+      "type": "series",
+      "id": "iracema-ranking-series-trending-week",
+      "name": "Séries • Em alta na semana",
+      "extra": [
+        {
+          "name": "search",
+          "isRequired": false
+        }
+      ]
+    }
+  ],
+  "behaviorHints": {
+    "configurable": false,
+    "configurationRequired": false
+  }
+}

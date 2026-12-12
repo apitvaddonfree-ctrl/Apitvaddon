@@ -1,20 +1,22 @@
 {
-  "name": "iracemaflix-tv-api",
+  "name": "iracemaflix",
   "version": "1.2.0",
-  "private": true,
-  "description": "Agregador de canais EmbedTV, TV ao vivo, fontes Xtream e EPG do IracemaFlix.",
-  "main": "index.js",
+  "description": "não hospedamos nada, tudo esta na internet para qualquer um poder usar, apenas indexamos",
+  "main": "server.js",
   "scripts": {
-    "start": "node index.js",
+    "start": "node server.js",
     "test": "node --test"
   },
   "engines": {
     "node": ">=22.19.0"
   },
   "dependencies": {
-    "@resvg/resvg-wasm": "^2.6.2",
+    "adm-zip": "^0.5.16",
+    "cheerio-without-node-native": "^0.20.2",
+    "crypto-js": "^4.2.0",
     "express": "^4.21.2",
-    "fast-png": "^8.0.0",
-    "fast-xml-parser": "^5.2.5"
-  }
+    "stremio-addon-sdk": "^1.6.10",
+    "undici": "8.12.4"
+  },
+  "packageManager": "npm@10.9.9"
 }
