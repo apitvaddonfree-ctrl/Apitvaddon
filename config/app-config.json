@@ -299,7 +299,7 @@
     },
     {
       "id": "teleflixhd",
-      "name": "Teleflix HD (novo)",
+      "name": "Teleflix HD",
       "base": "http://teleflixhd.club:80",
       "username": "Vianna7156",
       "password": "Dunnas1245",
@@ -315,7 +315,7 @@
     },
     {
       "id": "cdn4k",
-      "name": "CDN4K.club",
+      "name": "cdn4k",
       "base": "http://cdn4k.club:80",
       "username": "3zwv7f",
       "password": "b54sueh5",
