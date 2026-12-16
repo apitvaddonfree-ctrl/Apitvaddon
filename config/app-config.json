@@ -23,6 +23,8 @@
     "framextv"
   ],
   "XTREAM_SEARCH_PRIORITY": [
+    "lotlotdois-user",
+    "teleflixhd-user",
     "anbinvlink",
     "5ce",
     "cms-central",
@@ -327,6 +329,22 @@
       "timeoutMs": 25000,
       "username": "21984473386tv1",
       "password": "12345678Ab"
+    },
+    {
+      "id": "teleflixhd-user",
+      "name": "Teleflix HD (novo)",
+      "base": "http://teleflixhd.club:80",
+      "username": "Vianna7156",
+      "password": "Dunnas1245",
+      "timeoutMs": 12000
+    },
+    {
+      "id": "lotlotdois-user",
+      "name": "Lotlotdois",
+      "base": "http://lotlotdois.lat:80",
+      "username": "05551997885553",
+      "password": "05551997885553",
+      "timeoutMs": 12000
     }
   ],
   "PROVIDER_SOURCE_TIMEOUT_MS": 25000,
