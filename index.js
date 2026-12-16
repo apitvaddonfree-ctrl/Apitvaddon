@@ -348,6 +348,9 @@ async function getEmbedChannels() {
   function channelMatchKey(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   }
+  function xtreamChannelMatchKey(value) {
+    return channelMatchKey(String(value || '').replace(/\b(?:4k|uhd|fhd|full\s*hd|hd|sd|h\.?265|h\.?264|sp|rj|mg|pr|sc|rs|ba)\b/gi, ' '));
+  }
   function embedCanaisPlayerUrl(value) {
     const playerUrl = safeHttpUrl(value, 'URL de player Embed Canais');
     if (/^(?:www\.)?embedcanaisdetv\.xyz$/i.test(playerUrl.hostname) && /\/e\/index\.php$/i.test(playerUrl.pathname)) {
@@ -556,6 +559,30 @@ async function getEmbedChannels() {
       if (channel.guirepoId) {
         const gui = await guirepo.getStreams(String(channel.guirepoId)).catch(() => []);
         for (const stream of gui) streams.push({ ...stream, provider: stream.source || stream.provider || 'GuiRepo', type: 'hls', playbackMode: 'hls' });
+      }
+      if (source === 'live-tv') {
+        const liveName = xtreamChannelMatchKey(channel.name || channel.title || '');
+        const extraSourceIds = ['teleflixhd-user', 'lotlotdois-user'];
+        for (const sourceId of extraSourceIds) {
+          const xtreamSource = configuredXtreamSources.find((item) => item.id === sourceId);
+          if (!xtreamSource || !liveName) continue;
+          try {
+            const catalog = await xtream.getCatalog({ sourceId });
+            const matches = (catalog.items || []).filter((item) => xtreamChannelMatchKey(item.name) === liveName).slice(0, 3);
+            for (const item of matches) {
+              const extension = String(item.extension || 'ts').replace(/^\./, '').toLowerCase();
+              const streamUrl = `${xtreamSource.base}/live/${encodeURIComponent(xtreamSource.username)}/${encodeURIComponent(xtreamSource.password)}/${encodeURIComponent(item.streamId)}.${encodeURIComponent(extension)}`;
+              streams.push({
+                name: `${xtreamSource.name} • ${item.name}`,
+                provider: xtreamSource.name,
+                sourceId,
+                url: streamUrl,
+                type: extension === 'm3u8' ? 'hls' : 'url',
+                playbackMode: 'xtream'
+              });
+            }
+          } catch { /* fontes Xtream opcionais não devem derrubar os players existentes */ }
+        }
       }
       const unique = [...new Map(streams.map((item) => [`${item.url}|${item.provider}`, item])).values()];
       return res.json({ items: unique, streams: unique, total: unique.length, source, channelId: id });
