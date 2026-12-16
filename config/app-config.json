@@ -23,24 +23,22 @@
     "framextv"
   ],
   "XTREAM_SEARCH_PRIORITY": [
-    "lotlotdois-user",
-    "teleflixhd-user",
+    "blackbr",
+    "cdn4k",
+    "lotlotdois",
+    "teleflixhd",
     "anbinvlink",
     "5ce",
     "cms-central",
     "ultclub",
     "capyplay-xtream",
     "4kplay",
-    "teleflixhd",
     "afg154",
     "murbax",
     "cerejadoce",
     "claxys",
     "clbtw",
     "azqkdk-xtream",
-    "cdn4k-live-89625",
-    "cdn4k-live-aripai",
-    "primary",
     "one-tv",
     "oneplayfastpro",
     "env-beleco",
@@ -62,13 +60,6 @@
   "EMBEDTV_SOURCE_REFERER": "https://embedtv.my/",
   "EMBEDTV_FALLBACK_FILE": "./embedTV.json",
   "M3U_SOURCES": [
-    {
-      "id": "primary",
-      "name": "CDN4K",
-      "base": "http://cdn4k.live",
-      "username": "Claud091203",
-      "password": "eudb3irAe12"
-    },
     {
       "id": "anbinvlink",
       "name": "Anbinvlink",
@@ -203,14 +194,6 @@
       "password": "Zaptv2024"
     },
     {
-      "id": "teleflixhd",
-      "name": "Teleflix HD",
-      "base": "http://teleflixhd.club",
-      "timeoutMs": 25000,
-      "username": "asd97571830",
-      "password": "Zaptv2024"
-    },
-    {
       "id": "ultclub",
       "name": "Ult Club",
       "base": "http://ultclub.click",
@@ -233,22 +216,6 @@
       "timeoutMs": 25000,
       "username": "2517196817962",
       "password": "1854172424814"
-    },
-    {
-      "id": "cdn4k-live-89625",
-      "name": "CDN4K.live 89625",
-      "base": "http://cdn4k.live:80",
-      "timeoutMs": 25000,
-      "username": "89625u16",
-      "password": "z17844a8"
-    },
-    {
-      "id": "cdn4k-live-aripai",
-      "name": "CDN4K.live Aripai",
-      "base": "http://cdn4k.live:80",
-      "timeoutMs": 25000,
-      "username": "aripai",
-      "password": "i2p4t6v10"
     },
     {
       "id": "vaiagora",
@@ -331,7 +298,7 @@
       "password": "12345678Ab"
     },
     {
-      "id": "teleflixhd-user",
+      "id": "teleflixhd",
       "name": "Teleflix HD (novo)",
       "base": "http://teleflixhd.club:80",
       "username": "Vianna7156",
@@ -339,12 +306,28 @@
       "timeoutMs": 12000
     },
     {
-      "id": "lotlotdois-user",
+      "id": "lotlotdois",
       "name": "Lotlotdois",
       "base": "http://lotlotdois.lat:80",
       "username": "05551997885553",
       "password": "05551997885553",
       "timeoutMs": 12000
+    },
+    {
+      "id": "cdn4k",
+      "name": "CDN4K.club",
+      "base": "http://cdn4k.club:80",
+      "username": "3zwv7f",
+      "password": "b54sueh5",
+      "timeoutMs": 15000
+    },
+    {
+      "id": "blackbr",
+      "name": "BlackBR",
+      "base": "http://blckbr.shop:80",
+      "username": "roberto1234",
+      "password": "1234roberto",
+      "timeoutMs": 15000
     }
   ],
   "PROVIDER_SOURCE_TIMEOUT_MS": 25000,
