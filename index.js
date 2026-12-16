@@ -562,7 +562,7 @@ async function getEmbedChannels() {
       }
       if (source === 'live-tv') {
         const liveName = xtreamChannelMatchKey(channel.name || channel.title || '');
-        const extraSourceIds = ['cdn4k-club-user', 'blackbr-roberto', 'teleflixhd-user', 'lotlotdois-user'];
+        const extraSourceIds = ['cdn4k', 'blackbr', 'teleflixhd', 'lotlotdois'];
         for (const sourceId of extraSourceIds) {
           const xtreamSource = configuredXtreamSources.find((item) => item.id === sourceId);
           if (!xtreamSource || !liveName) continue;
