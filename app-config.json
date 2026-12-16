@@ -1,0 +1,344 @@
+{
+  "PORT": "7000",
+  "M3U_URL": "",
+  "TMDB_API_KEY": "",
+  "TMDB_LANGUAGE": "pt-BR",
+  "CONTENT_PROFILE": "clean",
+  "CACHE_TTL_MS": "900000",
+  "CATALOG_LIMIT": "0",
+  "MAX_M3U_ITEMS": "0",
+  "IMDB_STREAM_TIMEOUT_MS": 25000,
+  "XTREAM_TIMEOUT_MS": 25000,
+  "PROVIDER_SEARCH_PRIORITY": [
+    "megaembed",
+    "embedmovies",
+    "redeflix",
+    "playerflix",
+    "myembed",
+    "fshd",
+    "pomfy",
+    "rivo",
+    "vaqueirofilmes",
+    "pobreflix",
+    "framextv"
+  ],
+  "XTREAM_SEARCH_PRIORITY": [
+    "blackbr",
+    "cdn4k",
+    "lotlotdois",
+    "teleflixhd",
+    "anbinvlink",
+    "5ce",
+    "cms-central",
+    "ultclub",
+    "capyplay-xtream",
+    "4kplay",
+    "afg154",
+    "murbax",
+    "cerejadoce",
+    "claxys",
+    "clbtw",
+    "azqkdk-xtream",
+    "one-tv",
+    "oneplayfastpro",
+    "env-beleco",
+    "env-novomundo",
+    "lbplay"
+  ],
+  "LIVE_TV_API_BASE": "https://api.reidoscanais.love",
+  "LIVE_TV_CACHE_MS": "300000",
+  "LIVE_TV_RESOLVE_CACHE_MS": "600000",
+  "LIVE_TV_MAX_CAPTURE_PAGES": "8",
+  "LIVE_TV_PAGE_TIMEOUT_MS": 25000,
+  "PROVIDER_RESOLVER_TIMEOUT_MS": "25000",
+  "PROVIDER_RESOLVER_MAX_HTML_BYTES": "1000000",
+  "PROVIDER_RESOLVER_MAX_IFRAME_DEPTH": "2",
+  "PROVIDER_RESOLVER_MAX_PAGES": "8",
+  "M3U_SOURCE_TIMEOUT_MS": 25000,
+  "M3U_TIMEOUT_MS": 25000,
+  "EMBEDTV_API_BASE": "https://embedtv.my",
+  "EMBEDTV_SOURCE_REFERER": "https://embedtv.my/",
+  "EMBEDTV_FALLBACK_FILE": "./embedTV.json",
+  "M3U_SOURCES": [
+    {
+      "id": "anbinvlink",
+      "name": "Anbinvlink",
+      "base": "https://anbinvlink.fun",
+      "timeoutMs": 25000,
+      "username": "550756499349",
+      "password": "756987940655"
+    },
+    {
+      "id": "env-pfsv",
+      "name": "PFSV",
+      "base": "http://pfsv.io",
+      "username": "rodrigolobogf",
+      "password": "Hstv1020"
+    },
+    {
+      "id": "env-ua32tt",
+      "name": "UA32TT",
+      "base": "http://ua32tt.vip",
+      "username": "Carlindo02",
+      "password": "dmss493Y1"
+    },
+    {
+      "id": "env-sitiomacaco",
+      "name": "Sítio Macaco",
+      "base": "http://sitiomacaco.com",
+      "username": "cSjxZcw8Q",
+      "password": "C1wBr5"
+    },
+    {
+      "id": "env-beleco",
+      "name": "Beleco",
+      "base": "http://beleco.ddns.net",
+      "username": "002894",
+      "password": "hejEm2"
+    },
+    {
+      "id": "env-novomundo",
+      "name": "Novo Mundo",
+      "base": "http://novomundo.live:80",
+      "username": "41625496",
+      "password": "52949419"
+    },
+    {
+      "id": "one-tv",
+      "name": "One TV",
+      "base": "http://one-tv.sbs",
+      "timeoutMs": 25000,
+      "username": "9a31d0691f",
+      "password": "c9090c45007e"
+    },
+    {
+      "id": "kasiner",
+      "name": "Kasiner",
+      "base": "http://kasiner.fun",
+      "username": "328525749768",
+      "password": "543695573463"
+    },
+    {
+      "id": "dvdplay2",
+      "name": "DVDPlay2",
+      "base": "http://dvdplay2.com",
+      "username": "047597",
+      "password": "un7yWp"
+    },
+    {
+      "id": "urlsync",
+      "name": "URLSync",
+      "base": "http://auth.urlsync.gy",
+      "username": "russo20",
+      "password": "5a6bqe1w2qq"
+    },
+    {
+      "id": "cms-central",
+      "name": "Smart CMS",
+      "base": "http://smart.cms-central.ovh:80",
+      "timeoutMs": 25000,
+      "username": "Voana2025",
+      "password": "Raquel2025"
+    },
+    {
+      "id": "5ce",
+      "name": "5CE",
+      "base": "http://5ce.me",
+      "timeoutMs": 25000,
+      "username": "982268151",
+      "password": "ativo1357"
+    },
+    {
+      "id": "oneplayfastpro",
+      "name": "OnePlayFastPro",
+      "base": "http://oneplayfastpro.xyz:80",
+      "username": "11234bth",
+      "password": "mrx38574"
+    },
+    {
+      "id": "elite-factory",
+      "name": "Elite Factory",
+      "base": "http://elite.factoryexcelencia.online",
+      "username": "0107641",
+      "password": "2355845"
+    },
+    {
+      "id": "cdnplay",
+      "name": "CDNPlay",
+      "base": "http://cdnplay.pro:80",
+      "username": "123456789",
+      "password": "123456789"
+    },
+    {
+      "id": "gigatvs",
+      "name": "Giga TVs",
+      "base": "http://gigatvs.com",
+      "timeoutMs": 25000,
+      "username": "asd97571830",
+      "password": "Zaptv2024"
+    },
+    {
+      "id": "clarotv",
+      "name": "Claro TV",
+      "base": "http://clarotv.org",
+      "timeoutMs": 25000,
+      "username": "asd97571830",
+      "password": "Zaptv2024"
+    },
+    {
+      "id": "lbplay",
+      "name": "LB Play",
+      "base": "http://lbplay.ddns.me",
+      "timeoutMs": 25000,
+      "username": "asd97571830",
+      "password": "Zaptv2024"
+    },
+    {
+      "id": "ultclub",
+      "name": "Ult Club",
+      "base": "http://ultclub.click",
+      "timeoutMs": 25000,
+      "username": "asd97571830",
+      "password": "Zaptv2024"
+    },
+    {
+      "id": "brasilplaytv",
+      "name": "Brasil Play TV",
+      "base": "http://brasilplaytv.com",
+      "timeoutMs": 25000,
+      "username": "asd97571830",
+      "password": "Zaptv2024"
+    },
+    {
+      "id": "afg154",
+      "name": "AFG154",
+      "base": "http://afg154.life",
+      "timeoutMs": 25000,
+      "username": "2517196817962",
+      "password": "1854172424814"
+    },
+    {
+      "id": "vaiagora",
+      "name": "Vai Agora",
+      "base": "http://vaiagora.vip:80",
+      "timeoutMs": 25000,
+      "username": "NinoCaique",
+      "password": "282TVWvdm"
+    },
+    {
+      "id": "4kplay",
+      "name": "4KPlay",
+      "base": "http://4kplay33.icu",
+      "timeoutMs": 25000,
+      "username": "76626mhc",
+      "password": "grw21928"
+    },
+    {
+      "id": "capyplay-xtream",
+      "name": "CapyPlay",
+      "base": "http://capyplay.space",
+      "timeoutMs": 25000,
+      "username": "797688011",
+      "password": "268968497"
+    },
+    {
+      "id": "magnum-ott",
+      "name": "Magnum OTT",
+      "base": "http://magnum-ott.net",
+      "timeoutMs": 25000,
+      "username": "846KF3ZM1495548",
+      "password": "H9HqIOWiSn"
+    },
+    {
+      "id": "murbax",
+      "name": "Murbax",
+      "base": "http://murbax.com",
+      "timeoutMs": 25000,
+      "username": "dcruz08",
+      "password": "9461Ms"
+    },
+    {
+      "id": "cerejadoce",
+      "name": "Cereja Doce",
+      "base": "http://cerejadoce.live",
+      "timeoutMs": 25000,
+      "username": "Keber8420",
+      "password": "Dwre4f73w"
+    },
+    {
+      "id": "claxys",
+      "name": "Claxys",
+      "base": "http://claxys.info",
+      "timeoutMs": 25000,
+      "username": "ytallo00422",
+      "password": "nJ38wP"
+    },
+    {
+      "id": "azqkdk-xtream",
+      "name": "AZQKDK",
+      "base": "http://azqkdk.club",
+      "timeoutMs": 25000,
+      "username": "1705821282",
+      "password": "centralsegura"
+    },
+    {
+      "id": "clbtw",
+      "name": "CLBTW",
+      "base": "http://clbtw.net",
+      "timeoutMs": 25000,
+      "username": "jugatha2603",
+      "password": "2251855Nux"
+    },
+    {
+      "id": "masterflix",
+      "name": "Masterflix",
+      "base": "http://masterflix.vip",
+      "timeoutMs": 25000,
+      "username": "21984473386tv1",
+      "password": "12345678Ab"
+    },
+    {
+      "id": "teleflixhd",
+      "name": "Teleflix HD (novo)",
+      "base": "http://teleflixhd.club:80",
+      "username": "Vianna7156",
+      "password": "Dunnas1245",
+      "timeoutMs": 12000
+    },
+    {
+      "id": "lotlotdois",
+      "name": "Lotlotdois",
+      "base": "http://lotlotdois.lat:80",
+      "username": "05551997885553",
+      "password": "05551997885553",
+      "timeoutMs": 12000
+    },
+    {
+      "id": "cdn4k",
+      "name": "CDN4K.club",
+      "base": "http://cdn4k.club:80",
+      "username": "3zwv7f",
+      "password": "b54sueh5",
+      "timeoutMs": 15000
+    },
+    {
+      "id": "blackbr",
+      "name": "BlackBR",
+      "base": "http://blckbr.shop:80",
+      "username": "roberto1234",
+      "password": "1234roberto",
+      "timeoutMs": 15000
+    }
+  ],
+  "PROVIDER_SOURCE_TIMEOUT_MS": 25000,
+  "DIRECT_PROVIDER_API_TIMEOUT_MS": 25000,
+  "XTREAM_IMDB_TIMEOUT_MS": 25000,
+  "CHANNEL_XTREAM_TIMEOUT_MS": 25000,
+  "XTREAM_CONCURRENCY": 12,
+  "CHANNEL_M3U_TIMEOUT_MS": 25000,
+  "IMDB_M3U_TIMEOUT_MS": 25000,
+  "EMBED_CANAIS_TIMEOUT_MS": 25000,
+  "LIVE_TV_CAPTURE_TIMEOUT_MS": 25000,
+  "M3U_SOURCE_BODY_TIMEOUT_MS": 120000,
+  "EMBEDTV_EVENTS_FALLBACK_FILE": "./data/embedTV-events.json"
+}
