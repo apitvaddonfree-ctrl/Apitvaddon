@@ -1,5 +1,5 @@
 import { eventPoster } from "./event-cards.mjs";
-import { USER_AGENT, fetchText, normalizeChannelKey, originOf, stripDiacritics } from "./http.mjs";
+import { USER_AGENT, fetchText, formatEventDateLabel, normalizeChannelKey, originOf, stripDiacritics } from "./http.mjs";
 import { getBrFlixChannels, getBrFlixEvents, resolveBrFlixChannel, resolveBrFlixEvent } from "./providers/brflixtv.mjs";
 import { getEmbedTvCatalog, resolveEmbedTvBySlug, resolveEmbedTvPlayer } from "./providers/embedtv.mjs";
 import { getTvaCaboChannels, getTvaCaboEvents, resolveTvaCaboTarget } from "./providers/tvacabo.mjs";
@@ -171,10 +171,19 @@ function normalizeTeamName(raw) {
     .replace(/\bolympiakos\b/g, "olympiacos")
     .replace(/\brb bragantino\b/g, "bragantino")
     .replace(/\bathletico\b/g, "atletico")
-    .replace(/\b(fc|cf|ac|sc|ec|afc|sfc|club|clube|de|do|da)\b/g, " ")
+    .replace(/\b(fc|cf|ac|sc|ec|afc|sfc|cp|cd|ud|sd|ca|se|cr|club|clube|de|do|da)\b/g, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function teamNamesMatch(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const ta = a.split(" ").filter(Boolean);
+  const tb = b.split(" ").filter(Boolean);
+  const [shorter, longer] = ta.length <= tb.length ? [ta, new Set(tb)] : [tb, new Set(ta)];
+  return shorter.some((w) => w.length >= 4) && shorter.every((w) => longer.has(w));
 }
 
 function normalizeEventKey(title) {
@@ -191,9 +200,27 @@ function normalizeEventKey(title) {
 
 function eventMatchKey(event, events) {
   const own = normalizeEventKey(event.title);
-  if (/\s+(?:x|vs\.?|v\.|\u00d7)\s+/i.test(event.title)) return own;
+  const ownTeams = String(event.title).split(/\s+(?:x|vs\.?|v\.|\u00d7)\s+/i);
+  const day = String(event.sortKey || "99999999").slice(0, 8);
+  if (ownTeams.length === 2) {
+    const a1 = normalizeTeamName(ownTeams[0]);
+    const a2 = normalizeTeamName(ownTeams[1]);
+    const matches = new Set([own]);
+    for (const candidate of events) {
+      const cTeams = String(candidate.title).split(/\s+(?:x|vs\.?|v\.|\u00d7)\s+/i);
+      if (cTeams.length !== 2) continue;
+      const otherDay = String(candidate.sortKey || "99999999").slice(0, 8);
+      if (day !== "99999999" && otherDay !== "99999999" && day !== otherDay) continue;
+      if (!event.timeStr || !candidate.timeStr || event.timeStr !== candidate.timeStr) continue;
+      const b1 = normalizeTeamName(cTeams[0]);
+      const b2 = normalizeTeamName(cTeams[1]);
+      if ((teamNamesMatch(a1, b1) && teamNamesMatch(a2, b2)) || (teamNamesMatch(a1, b2) && teamNamesMatch(a2, b1))) {
+        matches.add(normalizeEventKey(candidate.title));
+      }
+    }
+    return matches.size <= 2 ? [...matches].sort()[0] : own;
+  }
   const text = ` ${normalizeTeamName(event.title)} `;
-  const day = String(event.sortKey || "99999999").slice(0,8);
   const matches = new Set();
   for (const candidate of events) {
     const teams = String(candidate.title).split(/\s+(?:x|vs\.?|v\.|\u00d7)\s+/i);
@@ -242,6 +269,7 @@ export async function loadUnifiedEvents(force = false, suppliedLists = null) {
         day,
         title: ev.title,
         competition: ev.competition || "",
+        sport: ev.sport || "",
         isLive: ev.isLive,
         statusBadge: ev.statusBadge,
         timeStr: ev.timeStr || "",
@@ -255,8 +283,19 @@ export async function loadUnifiedEvents(force = false, suppliedLists = null) {
         group.isLive = true;
         group.statusBadge = "AO VIVO";
       }
+      if (group.day === "99999999" && day !== "99999999") {
+        group.day = day;
+        group.sortKey = ev.sortKey || group.sortKey;
+      }
       if (!group.timeStr && ev.timeStr) group.timeStr = ev.timeStr;
-      if ((!group.competition || group.competition === "Rei dos Embeds") && ev.competition && ev.competition !== "Rei dos Embeds") {
+      if (!/\s+x\s+/i.test(group.title) && /\s+x\s+/i.test(ev.title)) {
+        group.title = ev.title;
+      }
+      if (!group.sport && ev.sport) {
+        group.sport = ev.sport;
+      }
+      const genericComp = (c) => !c || c === "Rei dos Embeds" || c === "EmbedTV";
+      if (genericComp(group.competition) && !genericComp(ev.competition)) {
         group.competition = ev.competition;
       }
       if (posterQualityRank(ev.poster) > posterQualityRank(group.poster)) {
@@ -285,8 +324,11 @@ export async function loadUnifiedEvents(force = false, suppliedLists = null) {
   return unified;
 }
 
-export function formatEventTitle(ev) {
-  const prefix = ev.timeStr ? `[${ev.statusBadge} - ${ev.timeStr}]` : `[${ev.statusBadge}]`;
+export function formatEventTitle(ev, nowMs = Date.now()) {
+  const dayKey = ev.day || String(ev.sortKey || "").slice(0, 8);
+  const dateLabel = formatEventDateLabel(dayKey, nowMs);
+  const when = [dateLabel, ev.timeStr].filter(Boolean).join(" ");
+  const prefix = when ? `[${ev.statusBadge} - ${when}]` : `[${ev.statusBadge}]`;
   const comp = ev.competition ? ` (${ev.competition})` : "";
   return `${prefix} ${ev.title}${comp}`;
 }

@@ -45,6 +45,32 @@ export function stripTags(html = "") {
     .trim();
 }
 
+const BRT_OFFSET_MS = -3 * 60 * 60 * 1000;
+
+export function brtDateKey(nowMs = Date.now(), dayOffset = 0) {
+  const d = new Date(nowMs + BRT_OFFSET_MS + dayOffset * 86400000);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  return `${y}${m}${day}`;
+}
+
+export function brtTimeStr(ms) {
+  const d = new Date(ms + BRT_OFFSET_MS);
+  const hh = String(d.getUTCHours()).padStart(2, "0");
+  const mm = String(d.getUTCMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+export function formatEventDateLabel(dayKey, nowMs = Date.now()) {
+  const key = String(dayKey || "").trim();
+  if (!/^\d{8}$/.test(key) || key === "99999999") return "";
+  if (key === brtDateKey(nowMs, 0)) return "Hoje";
+  if (key === brtDateKey(nowMs, 1)) return "Amanhã";
+  if (key === brtDateKey(nowMs, -1)) return "Ontem";
+  return `${key.slice(6, 8)}/${key.slice(4, 6)}`;
+}
+
 export function resolveUrl(raw, baseUrl) {
   const trimmed = String(raw || "").trim().replace(/\\\//g, "/");
   if (!trimmed) return "";
