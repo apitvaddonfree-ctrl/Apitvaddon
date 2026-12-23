@@ -150,14 +150,18 @@ export async function getBrFlixEvents({ strict = false } = {}) {
         Boolean(obj.is_live) ||
         Boolean(obj.isLive);
       const competition = String(obj.competition || "").trim();
+      const sport = String(obj.category || obj.sport_key || "").trim();
       const startTimeRaw = String(obj.start_time || obj.startTime || obj.time || obj.horario || "").trim();
       const timeStr = (TIME_RE.exec(startTimeRaw) || [])[1] || "";
       const dateM = DATE_ISO_RE.exec(startTimeRaw);
       const dateKey = dateM ? `${dateM[1]}${dateM[2]}${dateM[3]}` : "99999999";
       const sortKey = `${dateKey}${timeStr || "99:99"}`;
 
+      const homeLogo = upgradePosterUrl(obj.home_logo || obj.time1 || "");
+      const awayLogo = upgradePosterUrl(obj.away_logo || obj.time2 || "");
+      const hasCard = Boolean(homeLogo || awayLogo);
       const poster = upgradePosterUrl(
-        obj.poster || obj.image || obj.banner || obj.event_logo || obj.home_logo || obj.time1 || obj.competition_logo || obj.away_logo || obj.time2 || ""
+        obj.poster || obj.image || obj.banner || obj.event_logo || obj.competition_logo || ""
       );
       const directEmbed = String(obj.directEmbedUrl || obj.embed_url || obj.sources?.embedtv || "").trim() || null;
       const playUrl = String(obj.play_url || obj.play_event_direct_url || "").replace(/\\\//g, "/").trim() || null;
@@ -186,14 +190,15 @@ export async function getBrFlixEvents({ strict = false } = {}) {
         slug,
         title,
         competition,
+        sport,
         isLive,
         statusBadge: isLive ? "AO VIVO" : "EM BREVE",
         timeStr,
         sortKey,
         poster: poster ? resolveUrl(poster, MAIN_URL) : null,
-        card: (obj.home_logo || obj.time1) && (obj.away_logo || obj.time2) ? {
-          homeLogo: upgradePosterUrl(obj.home_logo || obj.time1),
-          awayLogo: upgradePosterUrl(obj.away_logo || obj.time2),
+        card: hasCard ? {
+          homeLogo,
+          awayLogo,
           homeName: String(obj.time1_name || obj.home_team || title.split(/\s+x\s+/i)[0] || ""),
           awayName: String(obj.time2_name || obj.away_team || title.split(/\s+x\s+/i)[1] || "")
         } : null,

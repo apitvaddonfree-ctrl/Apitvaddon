@@ -34,13 +34,28 @@ async function fetchAgendaStatus(status, maxPages, strict = false) {
       const h3M = /<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(card);
       const title = h3M ? decodeHtmlEntities(h3M[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim() : "";
       if (!title || isBlocked(title)) continue;
+      const compM = /<\/h3>\s*<span\b[^>]*>([\s\S]*?)<\/span>/i.exec(card);
+      const competition = (compM && decodeHtmlEntities(compM[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()) || "Rei dos Embeds";
+      const sportM = /<div\b[^>]*\bleft-2\s+top-2\b[^>]*>([\s\S]*?)<\/div>/i.exec(card);
+      const sport = sportM ? decodeHtmlEntities(sportM[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim() : "";
 
       const imgTags = [...card.matchAll(/<img\b[^>]*>/gi)].map((x) => x[0]);
       const getSrc = (tag) => (/src=["']([^"']+)["']/i.exec(tag || "") || [])[1] || "";
-      const team1Img = imgTags.find((t) => /\/img\/team\/|alt=["']Time\s*1["']/i.test(t));
+      const teamImgs = imgTags.filter((t) => /\/img\/team\//i.test(t));
+      const team1Img = imgTags.find((t) => /alt=["']Time\s*1["']/i.test(t)) || teamImgs[0];
+      const team2Img = imgTags.find((t) => /alt=["']Time\s*2["']/i.test(t)) || teamImgs.find((t) => t !== team1Img);
       const bgImg = imgTags.find((t) => !/\/img\/team\//i.test(t));
-      const rawPoster = getSrc(team1Img) || getSrc(bgImg) || "";
-      const poster = rawPoster ? resolveUrl(rawPoster, BASE_URL) : null;
+      const homeLogo = getSrc(team1Img) ? resolveUrl(getSrc(team1Img), BASE_URL) : null;
+      const awayLogo = getSrc(team2Img) ? resolveUrl(getSrc(team2Img), BASE_URL) : null;
+      const rawBg = getSrc(bgImg);
+      const poster = rawBg ? resolveUrl(rawBg, BASE_URL) : null;
+      const splitNames = title.split(/\s+(?:x|vs\.?|×)\s+/i);
+      const eventCard = (homeLogo || awayLogo) ? {
+        homeLogo,
+        awayLogo,
+        homeName: splitNames[0] || "",
+        awayName: splitNames[1] || ""
+      } : null;
       const linkM = /<a\b[^>]*href=["'](https?:\/\/[^"']+)["']/i.exec(card);
       const eventUrl = linkM ? linkM[1].trim() : "";
       if (!eventUrl) continue;
@@ -62,12 +77,14 @@ async function fetchAgendaStatus(status, maxPages, strict = false) {
         providerLabel: "Rei dos Embeds",
         slug: `rde-${slugPart}`,
         title,
-        competition: "Rei dos Embeds",
+        competition,
+        sport,
         isLive,
         statusBadge: isLive ? "AO VIVO" : "EM BREVE",
         timeStr,
         sortKey: `${dateKey}${timeStr || "99:99"}`,
         poster,
+        card: eventCard,
         eventUrl,
         targets: [...card.matchAll(/href=["'](https?:[^"']+)["']/gi)].flatMap(match => {
           try {

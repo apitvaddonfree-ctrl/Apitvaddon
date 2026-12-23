@@ -1,5 +1,7 @@
 import { isEmbedTvPlayerUrl, resolveEmbedTvPlayer } from "./embedtv.mjs";
 import {
+  brtDateKey,
+  brtTimeStr,
   decodeBase64ToUtf8,
   extractDataCStreams,
   fetchJson,
@@ -124,8 +126,15 @@ export async function getTvaCaboEvents({ strict = false } = {}) {
       if (["finished", "ended", "encerrado", "cancelled"].includes(status)) continue;
       const isLive = ["live", "ao_vivo", "ao vivo"].includes(status);
       const competition = String(obj?.competition || "").trim();
+      const sport = String(obj?.category || "").trim();
       const startTime = String(obj?.start_time || "").trim();
-      const timeStr = (/\b(\d{2}:\d{2})\b/.exec(startTime) || [])[1] || "";
+      const tsSec = Number(obj?.start_timestamp || 0);
+      const tsMs = Number.isFinite(tsSec) && tsSec > 1e9 ? tsSec * 1000 : 0;
+      const timeStr = (/\b(\d{2}:\d{2})\b/.exec(startTime) || [])[1] || (tsMs ? brtTimeStr(tsMs) : "");
+      const dateIsoM = /(\d{4})-(\d{2})-(\d{2})/.exec(startTime);
+      const dateKey = dateIsoM
+        ? `${dateIsoM[1]}${dateIsoM[2]}${dateIsoM[3]}`
+        : (tsMs ? brtDateKey(tsMs) : "99999999");
       const embeds = Array.isArray(obj?.embeds)
         ? obj.embeds
             .map((em, j) => ({
@@ -141,10 +150,11 @@ export async function getTvaCaboEvents({ strict = false } = {}) {
         slug: `tvacabo-${id}`,
         title,
         competition,
+        sport,
         isLive,
         statusBadge: isLive ? "AO VIVO" : "EM BREVE",
         timeStr,
-        sortKey: String(obj?.start_timestamp || 9999999999),
+        sortKey: `${dateKey}${timeStr || "99:99"}`,
         poster: String(obj?.poster || "").trim() || `${MAIN_URL}/favicon.png`,
         embeds
       });

@@ -1,10 +1,13 @@
 import {
+  brtDateKey,
   decodeHtmlEntities,
   fetchText,
   isBlocked,
   makeStream,
   normalizeCategory,
-  resolveUrl
+  resolveUrl,
+  stripDiacritics,
+  stripTags
 } from "../http.mjs";
 
 const MAIN_SITE = "https://embedtv.my";
@@ -46,7 +49,33 @@ function currentPlayerUrl(url) {
   } catch { return url; }
 }
 
-export async function getEmbedTvCatalog({ strict = false } = {}) {
+function extractImgSrc(imgTag = "") {
+  const dataSrcM = /\bdata-src=["']([^"']+)["']/i.exec(imgTag);
+  const srcM = /\bsrc=["']([^"']+)["']/i.exec(imgTag);
+  return (dataSrcM && dataSrcM[1]) || (srcM && srcM[1]) || "";
+}
+
+function parseEmbedTvDateKey(plain, isLive, nowMs = Date.now()) {
+  const norm = stripDiacritics(String(plain || "").toLowerCase());
+  if (/\bhoje\b/.test(norm)) return brtDateKey(nowMs, 0);
+  if (/\bamanha\b/.test(norm)) return brtDateKey(nowMs, 1);
+  if (/\bontem\b/.test(norm)) return brtDateKey(nowMs, -1);
+  const fullM = /\b(\d{2})\/(\d{2})\/(\d{4})\b/.exec(norm);
+  if (fullM) return `${fullM[3]}${fullM[2]}${fullM[1]}`;
+  const shortM = /\b(\d{2})\/(\d{2})\b/.exec(norm);
+  if (shortM) {
+    const today = brtDateKey(nowMs, 0);
+    let year = Number(today.slice(0, 4));
+    const curMonth = Number(today.slice(4, 6));
+    const month = Number(shortM[2]);
+    if (month < curMonth - 6) year += 1;
+    else if (month > curMonth + 6) year -= 1;
+    return `${year}${shortM[2]}${shortM[1]}`;
+  }
+  return isLive ? brtDateKey(nowMs, 0) : "99999999";
+}
+
+export async function getEmbedTvCatalog({ strict = false, nowMs = Date.now() } = {}) {
   try {
     const res = await fetchText(MAIN_SITE, { timeoutMs: 9000 });
     if (strict && !res.ok) throw new Error(`Catalog HTTP ${res.status}`);
@@ -91,20 +120,58 @@ export async function getEmbedTvCatalog({ strict = false } = {}) {
         const poster = fixImageUrl(rawImg);
 
         if (isEvento) {
-          const timeM = /\b(\d{2}:\d{2})\b/.exec(body.replace(/<[^>]+>/g, " "));
+          const plain = stripTags(body);
+          const timeM = /\b(\d{2}:\d{2})\b/.exec(plain);
           const timeStr = timeM ? timeM[1] : "";
-          const isLive = /ao\s*vivo|live/i.test(body);
+          const isLive = /ao\s*vivo|\blive\b/i.test(plain);
+          const dateKey = parseEmbedTvDateKey(plain, isLive, nowMs);
+
+          const headerPart = body.split(/<img\b/i)[0] || "";
+          const compM = /<span\b[^>]*class=["'][^"']*truncate[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(headerPart);
+          const competition = (compM && stripTags(compM[1])) || "EmbedTV";
+
+          const teamBlocks = [...body.matchAll(/<div\b[^>]*>\s*<img\b([^>]*)>\s*<span\b[^>]*>([\s\S]*?)<\/span>\s*<\/div>/gi)];
+          let homeLogo = null;
+          let awayLogo = null;
+          let homeName = "";
+          let awayName = "";
+
+          if (teamBlocks.length >= 2) {
+            const hSrc = extractImgSrc(teamBlocks[0][1]);
+            const aSrc = extractImgSrc(teamBlocks[1][1]);
+            homeLogo = hSrc ? fixImageUrl(hSrc) : null;
+            awayLogo = aSrc ? fixImageUrl(aSrc) : null;
+            homeName = stripTags(teamBlocks[0][2]);
+            awayName = stripTags(teamBlocks[1][2]);
+          } else {
+            const imgs = [...body.matchAll(/<img\b[^>]*>/gi)].map((m) => extractImgSrc(m[0])).filter(Boolean);
+            if (imgs.length >= 2) {
+              homeLogo = fixImageUrl(imgs[0]);
+              awayLogo = fixImageUrl(imgs[1]);
+            }
+          }
+
+          const title = homeName && awayName ? `${homeName} x ${awayName}` : baseTitle;
+          const splitNames = title.split(/\s+(?:x|vs\.?|×)\s+/i);
+          const card = (homeLogo || awayLogo) ? {
+            homeLogo,
+            awayLogo,
+            homeName: homeName || splitNames[0] || "",
+            awayName: awayName || splitNames[1] || ""
+          } : null;
+
           events.push({
             provider: "embedtv",
             providerLabel: "EmbedTV",
             slug: `embedtv-${channelId}`,
-            title: baseTitle,
-            competition: "EmbedTV",
+            title,
+            competition,
             isLive,
-            statusBadge: isLive ? "AO VIVO" : "EVENTO",
+            statusBadge: isLive ? "AO VIVO" : "EM BREVE",
             timeStr,
-            sortKey: `99999999${timeStr || "99:99"}`,
-            poster,
+            sortKey: `${dateKey}${timeStr || "99:99"}`,
+            poster: card ? null : poster,
+            card,
             playerUrl
           });
         } else {
