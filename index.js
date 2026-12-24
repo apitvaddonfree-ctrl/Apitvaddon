@@ -79,6 +79,23 @@ function isDirectMediaUrl(value) {
     return /\.(?:m3u8|mpd|mp4)(?:$|[?#])/i.test(url.pathname + url.search);
   } catch { return false; }
 }
+function extractLiveDirectMedia(html) {
+  const text = String(html || '');
+  const found = [];
+  const encoded = /data-c=["']([^"']+)["']/i.exec(text)?.[1];
+  if (encoded) {
+    try {
+      const payload = Buffer.from(encoded.trim().split('').reverse().join(''), 'base64').toString('utf8');
+      const parsed = JSON.parse(payload);
+      if (Array.isArray(parsed?.u)) found.push(...parsed.u);
+    } catch { /* outras variantes podem publicar o HLS sem data-c */ }
+  }
+  for (const match of text.matchAll(/https?:\\?\/\\?\/[^\s"'<>]+?\.(?:m3u8|mpd|mp4)(?:\?[^\s"'<>]*)?/gi)) {
+    found.push(match[0]);
+  }
+  return [...new Set(found.map((value) => String(value || '').replace(/\\\//g, '/').trim()))]
+    .filter((value) => isDirectMediaUrl(value));
+}
 function xmltvTime(value) {
   const match = String(value || '').trim().match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?$/);
   if (!match) return null;
@@ -196,6 +213,8 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
   const staticCategories = Array.isArray(channelData.categories) ? channelData.categories : [];
   const epgSources = loadEpgSources(epgConfigFile);
   const liveBase = safeHttpUrl(config.LIVE_TV_API_BASE, 'LIVE_TV_API_BASE').toString().replace(/\/+$/, '');
+  const livePlayerHosts = new Set(String(config.LIVE_TV_PLAYER_HOSTS || 'rdcanais.pro,temperosdatia.site')
+    .split(',').map((host) => host.trim().toLowerCase()).filter((host) => /^[a-z0-9.-]+$/.test(host)));
   const embedBase = safeHttpUrl(config.EMBEDTV_API_BASE, 'EMBEDTV_API_BASE').toString().replace(/\/+$/, '');
   const timeoutMs = clampInt(config.DIRECT_PROVIDER_API_TIMEOUT_MS || config.PROVIDER_SOURCE_TIMEOUT_MS, 25000, 1000, 120000);
   const embedCanaisUrl = safeHttpUrl(config.EMBED_CANAIS_HOME || EMBED_CANAIS_HOME_DEFAULT, 'EMBED_CANAIS_HOME').toString();
@@ -233,6 +252,72 @@ function createApp({ fetchImpl = globalThis.fetch, appConfigFile = APP_CONFIG_FI
       const text = await response.text();
       return JSON.parse(text);
     } finally { clearTimeout(timer); }
+  }
+  function isAllowedLivePlayerUrl(value) {
+    try {
+      const url = safeHttpUrl(value, 'URL do player');
+      const host = url.hostname.toLowerCase();
+      return url.protocol === 'https:' && [...livePlayerHosts].some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
+    } catch { return false; }
+  }
+  async function resolveLivePlayerStream(rawUrl, label = 'Rei dos Canais') {
+    if (!isAllowedLivePlayerUrl(rawUrl)) return [];
+    let current = String(rawUrl);
+    let referer = `${liveBase}/channels`;
+    const streams = [];
+    for (let hop = 0; hop < 4; hop += 1) {
+      if (!isAllowedLivePlayerUrl(current)) break;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      timer.unref?.();
+      let response;
+      let html;
+      try {
+        response = await fetchImpl(current, {
+          headers: {
+            accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
+            'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+            referer,
+            ...(hop > 0 ? { origin: new URL(referer).origin } : {})
+          },
+          redirect: 'follow',
+          signal: controller.signal
+        });
+        if (!response.ok) break;
+        const finalUrl = response.url || current;
+        if (!isAllowedLivePlayerUrl(finalUrl)) break;
+        current = finalUrl;
+        html = await response.text();
+        if (html.length > 2_000_000) break;
+      } catch { break; }
+      finally { clearTimeout(timer); }
+
+      const media = extractLiveDirectMedia(html);
+      if (media.length) {
+        const origin = new URL(current).origin;
+        for (let index = 0; index < media.length; index += 1) {
+          streams.push({
+            url: media[index],
+            label: media.length > 1 ? `${label} • Sinal ${index + 1}` : label,
+            source: 'Rei dos Canais',
+            type: 'hls',
+            playbackMode: 'hls',
+            referer: current,
+            headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36', Accept: '*/*', Referer: current, Origin: origin }
+          });
+        }
+        return streams;
+      }
+
+      const iframe = /<iframe\b[^>]*\bsrc=["']([^"']+)["']/i.exec(html)?.[1];
+      if (!iframe) break;
+      let next;
+      try { next = new URL(iframe.replace(/&amp;/g, '&'), current).toString(); }
+      catch { break; }
+      referer = current;
+      current = next;
+    }
+    return streams;
   }
   async function cached(key, loader) {
     const hit = liveCache.get(key); if (hit && hit.expires > Date.now()) return hit.value;
@@ -348,6 +433,28 @@ async function getEmbedChannels() {
   function channelMatchKey(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   }
+  function mergeGuiRepoChannels(items, guiChannels) {
+    const byName = new Map();
+    for (const item of items) {
+      const key = channelMatchKey(item.name || item.title || item.id);
+      if (key && !byName.has(key)) byName.set(key, item);
+    }
+    for (const gui of guiChannels) {
+      const key = channelMatchKey(gui.name || gui.title || gui.id);
+      const existing = key ? byName.get(key) : null;
+      if (!existing) {
+        items.push(gui);
+        if (key) byName.set(key, gui);
+        continue;
+      }
+      Object.assign(existing, {
+        guirepoId: gui.guirepoId || gui.id,
+        providerSources: gui.providerSources || [],
+        providers: gui.providers || []
+      });
+    }
+    return items;
+  }
   function xtreamChannelMatchKey(value) {
     return channelMatchKey(String(value || '').replace(/\b(?:4k|uhd|fhd|full\s*hd|hd|sd|h\.?265|h\.?264|sp|rj|mg|pr|sc|rs|ba)\b/gi, ' '));
   }
@@ -458,17 +565,7 @@ async function getEmbedChannels() {
         if (embedCanaisResult.status === 'fulfilled') items = addEmbedCanaisPlayers(items, embedCanaisResult.value);
         else failedSources.push('embedcanais');
         if (guirepoResult.status === 'fulfilled') {
-          const byName = new Map(items.map((item) => [String(item.name || item.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ''), item]));
-          for (const gui of guirepoResult.value) {
-            const key = String(gui.name || gui.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
-            const existing = byName.get(key);
-            if (!existing) { items.push(gui); continue; }
-            Object.assign(existing, {
-              guirepoId: gui.guirepoId || gui.id,
-              providerSources: gui.providerSources || [],
-              providers: gui.providers || []
-            });
-          }
+          items = mergeGuiRepoChannels(items, guirepoResult.value);
         } else failedSources.push('guirepo');
       }
       if (source === 'xtream') {
@@ -492,7 +589,9 @@ async function getEmbedChannels() {
           const liveItems = embedCanaisResult.status === 'fulfilled'
             ? addEmbedCanaisPlayers(liveResult.value, embedCanaisResult.value)
             : liveResult.value;
-          items.push(...liveItems);
+          items = mergeGuiRepoChannels([...items, ...liveItems], guirepoResult.status === 'fulfilled' ? guirepoResult.value : []);
+        } else if (guirepoResult.status === 'fulfilled') {
+          items = mergeGuiRepoChannels(items, guirepoResult.value);
         }
         else failedSources.push('live-tv');
         if (xtreamResult.status === 'fulfilled') {
@@ -502,8 +601,7 @@ async function getEmbedChannels() {
           sourceStatus = xtreamResult.value.sources;
           xtreamConfigured = xtreamResult.value.configured;
         } else failedSources.push('xtream');
-        if (guirepoResult.status === 'fulfilled') items.push(...guirepoResult.value);
-        else failedSources.push('guirepo');
+        if (guirepoResult.status !== 'fulfilled') failedSources.push('guirepo');
       }
       const q = String(req.query.search || '').trim().toLowerCase();
       const category = String(req.query.category || '').trim().toLowerCase();
@@ -553,8 +651,13 @@ async function getEmbedChannels() {
       }
       for (const embed of Array.isArray(channel.embeds) ? channel.embeds : []) {
         const url = typeof embed === 'string' ? embed : embed?.embed_url || embed?.url || embed?.href;
-        if (!url || !isDirectMediaUrl(url) && !/\/error\.txt(?:$|[?#])/i.test(String(url))) continue;
-        streams.push({ name: embed.provider || embed.name || 'Player', provider: embed.provider || embed.name || source, url: String(url), type: 'hls', playbackMode: 'hls' });
+        if (!url) continue;
+        if (isDirectMediaUrl(url) || /\/error\.txt(?:$|[?#])/i.test(String(url))) {
+          streams.push({ name: embed.provider || embed.name || 'Player', provider: embed.provider || embed.name || source, url: String(url), type: 'hls', playbackMode: 'hls' });
+        } else if (source === 'live-tv') {
+          const resolved = await resolveLivePlayerStream(String(url), embed.provider || embed.name || channel.name || 'Rei dos Canais');
+          for (const stream of resolved) streams.push({ ...stream, provider: 'Rei dos Canais' });
+        }
       }
       if (channel.guirepoId) {
         const gui = await guirepo.getStreams(String(channel.guirepoId)).catch(() => []);
@@ -653,9 +756,16 @@ async function getEmbedChannels() {
       const valid = (value) => /^https?:\/\//i.test(String(value || '')) && /\.(?:m3u8|mpd|mp4)(?:$|[?#])/i.test(String(value)) || /(?:error\.txt|__index\.txt)(?:$|[?#])/i.test(String(value || ''));
       try {
         const item = await upstream(liveBase, `/sports/${encodeURIComponent(id)}`);
-        for (const embed of arrayPayload(item, ['embeds', 'streams', 'players', 'data'])) {
+        const embeds = arrayPayload(item, ['embeds', 'streams', 'players', 'data']);
+        for (const embed of embeds) {
           for (const key of ['url', 'stream_url', 'hls_url', 'm3u8', 'playback_url']) if (valid(embed?.[key])) direct.push({ url: embed[key], label: embed.label || embed.provider || 'Rei dos Canais', source: 'Rei dos Canais', type: 'hls' });
         }
+        const resolved = await Promise.all(embeds.map(async (embed) => {
+          const playerUrl = embed?.embed_url || embed?.url || embed?.href;
+          if (!playerUrl || isDirectMediaUrl(playerUrl)) return [];
+          return resolveLivePlayerStream(String(playerUrl), embed.provider || embed.label || 'Rei dos Canais');
+        }));
+        for (const stream of resolved.flat()) direct.push({ ...stream, provider: 'Rei dos Canais' });
       } catch { /* usa o snapshot abaixo */ }
       const fallback = readEventData(localEventsFile).events.find((event) => String(event.id) === id || String(event.slug) === id);
       if (fallback) {
