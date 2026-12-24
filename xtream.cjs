@@ -91,8 +91,8 @@ function applyXtreamCredentials(entries, credentials) {
     const pair = credentials.get(String(entry.id || '').toLowerCase()) || {};
     return {
       ...entry,
-      username: entry.username || pair.username || '',
-      password: entry.password || pair.password || ''
+      username: pair.username || entry.username || '',
+      password: pair.password || entry.password || ''
     };
   });
 }
@@ -217,8 +217,7 @@ function logXtream(logger, level, fields) {
 function loadXtreamSources({ env = process.env, appConfig = {}, sourcesFile = null } = {}) {
   const configuredM3U = Array.isArray(appConfig.M3U_SOURCES) ? appConfig.M3U_SOURCES : [];
   const configuredXtream = Array.isArray(appConfig.XTREAM_SOURCES) ? appConfig.XTREAM_SOURCES : [];
-  const hasCredentialsInAppConfig = [...configuredM3U, ...configuredXtream].some(isEnabledAndAuthenticated);
-  const credentials = hasCredentialsInAppConfig ? new Map() : credentialsMapFromEnv(env);
+  const credentials = credentialsMapFromEnv(env);
   const m3uSources = applyXtreamCredentials(configuredM3U, credentials);
   const xtreamSources = applyXtreamCredentials(configuredXtream, credentials);
   let raw = null;
