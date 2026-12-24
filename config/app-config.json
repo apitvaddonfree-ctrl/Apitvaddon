@@ -46,6 +46,7 @@
     "lbplay"
   ],
   "LIVE_TV_API_BASE": "https://api.reidoscanais.love",
+  "LIVE_TV_PLAYER_HOSTS": "rdcanais.pro,temperosdatia.site",
   "LIVE_TV_CACHE_MS": "300000",
   "LIVE_TV_RESOLVE_CACHE_MS": "600000",
   "LIVE_TV_MAX_CAPTURE_PAGES": "8",
