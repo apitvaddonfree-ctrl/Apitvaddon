@@ -148,6 +148,31 @@ export async function loadUnifiedChannels(force = false, suppliedLists = null) {
     return ch;
   });
 
+  // A lista automática do TV a Cabo pode omitir temporariamente os canais
+  // premium, embora o GuiRepo ainda tenha a página correspondente. Preserve
+  // a fonte no canal unificado para que a rota /streams possa resolvê-la.
+  const tvacaboFallbacks = new Map([
+    ["hbo", "https://rdcanais.cc/hbo"],
+    ["hbo 2", "https://rdcanais.cc/hbo2"],
+    ["hbo family", "https://rdcanais.cc/hbofamily"],
+    ["hbo mundi", "https://rdcanais.cc/hbomundi"],
+    ["hbo pop", "https://rdcanais.cc/hbopop"],
+    ["hbo signature", "https://rdcanais.cc/hbosignature"],
+    ["hbo xtreme", "https://rdcanais.cc/hboxtreme"],
+    ["hbo plus", "https://rdcanais.cc/hboplus"]
+  ]);
+  for (const channel of unified) {
+    const fallbackUrl = tvacaboFallbacks.get(normalizeChannelKey(channel.name));
+    if (!fallbackUrl || channel.sources.some((source) => source.provider === "tvacabo")) continue;
+    channel.sources.push({
+      provider: "tvacabo",
+      providerLabel: "TV a Cabo",
+      name: channel.name,
+      target: { kind: "tvacabo", url: fallbackUrl }
+    });
+    channel.sources.sort((a, b) => (PROVIDER_PRIORITY[a.provider] || 99) - (PROVIDER_PRIORITY[b.provider] || 99));
+  }
+
   // Sort: multi-source channels first within category order, then alphabetically
   const catRank = new Map(GENRES.map((g, i) => [g, i]));
   unified.sort((a, b) => {
