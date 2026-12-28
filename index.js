@@ -642,7 +642,28 @@ async function getEmbedChannels() {
       }
       if (id.startsWith('guirepo-') || id.startsWith('grtv:')) {
         const streams = await guirepo.getStreams(id);
-        return res.json({ items: streams, streams, total: streams.length, source: 'guirepo' });
+        const preserved = [...streams];
+        // O alvo TV a Cabo pode ser uma página protegida e não gerar HLS no
+        // servidor. Ainda assim, não remova a opção do player: o cliente
+        // pode abrir o alvo externo e a fonte permanece selecionável.
+        const guiChannels = await guirepo.getChannels().catch(() => []);
+        const guiChannel = guiChannels.find((item) => String(item.id) === id) || await guirepo.getChannel(id).catch(() => null);
+        const hasTvaCabo = preserved.some((item) => /tv\s*a\s*cabo|tvacabo/i.test(`${item.provider || ''} ${item.source || ''} ${item.label || ''}`));
+        if (!hasTvaCabo) {
+          const source = (guiChannel?.providerSources || []).find((item) => String(item.provider || '').toLowerCase() === 'tvacabo');
+          const targetUrl = source?.target?.url || source?.target?.playerUrl || '';
+          if (targetUrl) preserved.push({
+            name: source.name || guiChannel.name || 'TV a Cabo',
+            label: `TV a Cabo - ${source.name || guiChannel.name || 'Canal'}`,
+            provider: 'TV a Cabo',
+            source: 'TV a Cabo',
+            url: targetUrl,
+            type: 'url',
+            playbackMode: 'external-page',
+            external: true
+          });
+        }
+        return res.json({ items: preserved, streams: preserved, total: preserved.length, source: 'guirepo' });
       }
       const live = await getLiveChannels().catch(() => []);
       let channel = live.find((item) => String(item.id) === id);
