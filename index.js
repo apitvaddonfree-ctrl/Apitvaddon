@@ -617,6 +617,29 @@ async function getEmbedChannels() {
   app.get('/api/v1/channels/:id/streams', async (req, res) => {
     try {
       const id = String(req.params.id);
+      // Canais Xtream são publicados no catálogo como xtream-{sourceId}-{streamId}.
+      // Antes, a rota só reconhecia GuiRepo/live/EmbedTV e devolvia 404 para
+      // CLBTW, BlackBR, CDN4K, Lotlotdois e demais fontes Xtream.
+      if (id.startsWith('xtream-')) {
+        const source = [...configuredXtreamSources]
+          .sort((a, b) => String(b.id).length - String(a.id).length)
+          .find((item) => id.startsWith(`xtream-${item.id}-`));
+        if (!source) return res.status(404).json({ error: 'Fonte Xtream não configurada', requestId: req.requestId });
+        const streamId = id.slice(`xtream-${source.id}-`.length);
+        if (!streamId) return res.status(404).json({ error: 'Stream Xtream inválido', requestId: req.requestId });
+        const extension = String(req.query.extension || 'ts').replace(/^\./, '').toLowerCase();
+        const safeExtension = /^(?:ts|m3u8|mp4|mkv|avi)$/i.test(extension) ? extension : 'ts';
+        const url = `${source.base}/live/${encodeURIComponent(source.username)}/${encodeURIComponent(source.password)}/${encodeURIComponent(streamId)}.${encodeURIComponent(safeExtension)}`;
+        const stream = {
+          name: `${source.name} • ${streamId}`,
+          provider: source.name,
+          sourceId: source.id,
+          url,
+          type: safeExtension === 'm3u8' ? 'hls' : 'url',
+          playbackMode: 'xtream'
+        };
+        return res.json({ items: [stream], streams: [stream], total: 1, source: 'xtream', channelId: id });
+      }
       if (id.startsWith('guirepo-') || id.startsWith('grtv:')) {
         const streams = await guirepo.getStreams(id);
         return res.json({ items: streams, streams, total: streams.length, source: 'guirepo' });
